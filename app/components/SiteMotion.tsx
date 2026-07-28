@@ -235,7 +235,7 @@ export function SiteMotion({ page }: SiteMotionProps) {
                 scrollTrigger: {
                   trigger: card,
                   start: "top 88%",
-                  toggleActions: "play none none reverse",
+                  toggleActions: "play none none none",
                 },
               },
             );
@@ -266,7 +266,7 @@ export function SiteMotion({ page }: SiteMotionProps) {
             const scanTween = gsap.fromTo(
               videoScan,
               { yPercent: -135, opacity: 0 },
-              { yPercent: 135, opacity: 0.7, duration: 5.4, repeat: -1, ease: "sine.inOut", paused: true },
+              { yPercent: 135, opacity: 0.7, duration: 4.8, repeat: -1, ease: "none", paused: true },
             );
             ScrollTrigger.create({
               trigger: videoScan,
@@ -422,8 +422,12 @@ export function SiteMotion({ page }: SiteMotionProps) {
         const cleanups: Cleanup[] = [];
 
         controls.forEach((control) => {
-          const toX = gsap.quickTo(control, "x", { duration: 0.38, ease: "power3.out" });
-          const toY = gsap.quickTo(control, "y", { duration: 0.38, ease: "power3.out" });
+          const toX = gsap.quickTo(control, "x", { duration: 0.2, ease: "power3.out" });
+          const toY = gsap.quickTo(control, "y", { duration: 0.2, ease: "power3.out" });
+          const press = () => gsap.set(control, { scale: 0.97 });
+          const release = () => {
+            gsap.to(control, { scale: 1, duration: 0.14, ease: "power3.out" });
+          };
 
           const move = (event: PointerEvent) => {
             const bounds = control.getBoundingClientRect();
@@ -437,12 +441,19 @@ export function SiteMotion({ page }: SiteMotionProps) {
             control.classList.remove("is-magnetic");
             toX(0);
             toY(0);
+            release();
           };
 
           control.addEventListener("pointermove", move);
+          control.addEventListener("pointerdown", press);
+          control.addEventListener("pointerup", release);
+          control.addEventListener("pointercancel", release);
           control.addEventListener("pointerleave", leave);
           cleanups.push(() => {
             control.removeEventListener("pointermove", move);
+            control.removeEventListener("pointerdown", press);
+            control.removeEventListener("pointerup", release);
+            control.removeEventListener("pointercancel", release);
             control.removeEventListener("pointerleave", leave);
             control.classList.remove("is-magnetic");
           });
@@ -450,11 +461,11 @@ export function SiteMotion({ page }: SiteMotionProps) {
 
         const practiceCards = gsap.utils.toArray<HTMLElement>(".connected-build-phases li", root);
         practiceCards.forEach((card) => {
-          const toRotateX = gsap.quickTo(card, "rotationX", { duration: 0.5, ease: "power3.out" });
-          const toRotateY = gsap.quickTo(card, "rotationY", { duration: 0.5, ease: "power3.out" });
+          const toRotateX = gsap.quickTo(card, "rotationX", { duration: 0.28, ease: "power3.out" });
+          const toRotateY = gsap.quickTo(card, "rotationY", { duration: 0.28, ease: "power3.out" });
           const setX = gsap.quickSetter(card, "--card-light-x");
           const setY = gsap.quickSetter(card, "--card-light-y");
-          const enter = contextSafe(() => gsap.to(card, { y: -7, duration: 0.36, ease: "power3.out" }));
+          const enter = contextSafe(() => gsap.to(card, { y: -4, duration: 0.22, ease: "power3.out" }));
           const move = (event: PointerEvent) => {
             const bounds = card.getBoundingClientRect();
             const x = gsap.utils.clamp(-1, 1, ((event.clientX - bounds.left) / bounds.width) * 2 - 1);
@@ -467,7 +478,7 @@ export function SiteMotion({ page }: SiteMotionProps) {
           const leave = contextSafe(() => {
             toRotateX(0);
             toRotateY(0);
-            gsap.to(card, { y: 0, duration: 0.48, ease: "power2.inOut" });
+            gsap.to(card, { y: 0, duration: 0.2, ease: "power3.out" });
           });
           card.addEventListener("pointerenter", enter);
           card.addEventListener("pointermove", move);

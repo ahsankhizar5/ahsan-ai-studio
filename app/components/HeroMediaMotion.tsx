@@ -160,8 +160,8 @@ export function HeroMediaMotion({ mediaRef }: { mediaRef: RefObject<HTMLDivEleme
         hovering = true;
         updateBounds();
         root.classList.add("is-interacting");
-        gsap.to(spotlight, { opacity: 1, duration: 0.38, ease: "power3.out" });
-        gsap.to(spotlightAura, { opacity: 1, duration: 0.46, ease: "power3.out" });
+        gsap.to(spotlight, { opacity: 1, duration: 0.26, ease: "power3.out" });
+        gsap.to(spotlightAura, { opacity: 1, duration: 0.28, ease: "power3.out" });
       });
 
       const move = (event: PointerEvent) => {
@@ -202,8 +202,8 @@ export function HeroMediaMotion({ mediaRef }: { mediaRef: RefObject<HTMLDivEleme
         toSceneScaleY(1);
         setSpotlightX("72%");
         setSpotlightY("42%");
-        gsap.to(spotlight, { opacity: 0, duration: 0.62, ease: "power2.inOut" });
-        gsap.to(spotlightAura, { opacity: 0, duration: 0.58, ease: "power2.inOut" });
+        gsap.to(spotlight, { opacity: 0, duration: 0.18, ease: "power3.out" });
+        gsap.to(spotlightAura, { opacity: 0, duration: 0.2, ease: "power3.out" });
       });
 
       hero.addEventListener("pointerenter", enter);

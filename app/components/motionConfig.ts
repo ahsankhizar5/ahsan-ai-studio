@@ -16,8 +16,8 @@ export const portraitMotion = {
 } as const;
 
 export const pageMotion = {
-  flow: { distance: 30, duration: 0.78, stagger: 0.07, ease: "power3.out", start: "top 86%" },
-  reveal: { distance: 30, duration: 0.78, ease: "power3.out" },
-  group: { distance: 30, duration: 0.78, stagger: 0.07, ease: "power3.out" },
-  magnetic: { travel: 4 },
+  flow: { distance: 18, duration: 0.54, stagger: 0.045, ease: "power3.out", start: "top 88%" },
+  reveal: { distance: 18, duration: 0.54, ease: "power3.out" },
+  group: { distance: 18, duration: 0.54, stagger: 0.045, ease: "power3.out" },
+  magnetic: { travel: 2 },
 } as const;

@@ -31,7 +31,9 @@
   --glass-rule: oklch(0.98 0 0 / 0.54);
   --page-gutter: clamp(1.25rem, 5vw, 6.5rem);
   --section-space: clamp(4.5rem, 10vw, 9rem);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --z-nav: 40;
   --z-menu: 50;
   color-scheme: light;
@@ -234,6 +236,9 @@ body:has([data-motion-page="about"]) .site-header {
 
 .header-cta {
   color: var(--stage);
+  transition:
+    background 180ms ease,
+    color 180ms ease;
 }
 
 .menu-button {
@@ -248,6 +253,10 @@ body:has([data-motion-page="about"]) .site-header {
   color: inherit;
   cursor: pointer;
   gap: 0.35rem;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    transform 140ms var(--ease-out);
 }
 
 .menu-button span {
@@ -866,6 +875,9 @@ body:has([data-motion-page="about"]) .menu-button[aria-expanded="true"] {
   gap: 0.75rem;
   text-decoration: none;
   text-transform: uppercase;
+  transition:
+    background 180ms ease,
+    color 180ms ease;
 }
 
 .copy-email {
@@ -2030,6 +2042,18 @@ html[data-motion="full"] [data-home-hero-copy] {
   will-change: transform;
 }
 
+:where(
+  .menu-button,
+  .button,
+  .conversion-button,
+  .video-service-list button,
+  .project-showcase-list a,
+  .project-mobile-copy a,
+  .contact-channels a
+):active {
+  transform: scale(0.97);
+}
+
 .cinematic-hero-copy {
   position: absolute;
   z-index: 10;
@@ -2121,7 +2145,10 @@ html[data-motion="full"] [data-home-hero-copy] {
   font-size: 0.82rem;
   font-weight: 800;
   text-decoration: none;
-  transition: background 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
 }
 
 .hero-button-primary {
@@ -4989,7 +5016,10 @@ main[data-motion-page] > section:not(:first-child)::before {
   grid-template-columns: minmax(6rem, 0.25fr) minmax(0, 1fr) auto;
   gap: 1rem;
   text-decoration: none;
-  transition: color 200ms var(--ease-out), padding-inline 260ms var(--ease-out);
+  transition:
+    color 180ms ease,
+    padding-inline 220ms var(--ease-out),
+    transform 140ms var(--ease-out);
 }
 
 .contact-channels a:hover,
@@ -5394,9 +5424,9 @@ main[data-motion-page] :is(h1, h2) {
     transform: translateY(-0.75rem) scale(0.985);
     transform-origin: top right;
     transition:
-      opacity 240ms var(--ease-out),
-      transform 420ms var(--ease-out),
-      visibility 0s linear 420ms;
+      opacity 180ms var(--ease-out),
+      transform 220ms var(--ease-drawer),
+      visibility 0s linear 220ms;
   }
 
   .site-header[data-enhanced="true"] .mobile-menu[data-open="true"] {
@@ -5423,8 +5453,9 @@ main[data-motion-page] :is(h1, h2) {
     transform: translateY(1rem);
     transition:
       color 180ms var(--ease-out),
-      opacity 360ms var(--ease-out),
-      transform 420ms var(--ease-out);
+      opacity 180ms var(--ease-out),
+      transform 220ms var(--ease-out),
+      scale 140ms var(--ease-out);
   }
 
   .site-header[data-menu-open="true"] .mobile-menu[data-open="true"] a {
@@ -5432,10 +5463,10 @@ main[data-motion-page] :is(h1, h2) {
     transform: none;
   }
 
-  .site-header[data-menu-open="true"] .mobile-menu a:nth-child(2) { transition-delay: 40ms; }
-  .site-header[data-menu-open="true"] .mobile-menu a:nth-child(3) { transition-delay: 80ms; }
-  .site-header[data-menu-open="true"] .mobile-menu a:nth-child(4) { transition-delay: 120ms; }
-  .site-header[data-menu-open="true"] .mobile-menu a:nth-child(5) { transition-delay: 160ms; }
+  .site-header[data-menu-open="true"] .mobile-menu a:nth-child(2) { transition-delay: 30ms; }
+  .site-header[data-menu-open="true"] .mobile-menu a:nth-child(3) { transition-delay: 60ms; }
+  .site-header[data-menu-open="true"] .mobile-menu a:nth-child(4) { transition-delay: 90ms; }
+  .site-header[data-menu-open="true"] .mobile-menu a:nth-child(5) { transition-delay: 120ms; }
 
   .site-header[data-menu-open="true"] .mobile-menu a:hover,
   .site-header[data-menu-open="true"] .mobile-menu a:focus-visible,
@@ -5597,9 +5628,9 @@ main[data-motion-page] :is(h1, h2) {
   transform: scale(1.055);
   transform-origin: center;
   transition:
-    clip-path 540ms var(--ease-out),
-    opacity 260ms var(--ease-out),
-    transform 780ms var(--ease-out);
+    clip-path 320ms var(--ease-out),
+    opacity 180ms var(--ease-out),
+    transform 420ms var(--ease-out);
   inset: 0;
 }
 
@@ -5660,26 +5691,34 @@ main[data-motion-page] :is(h1, h2) {
   border-top: 1px solid currentColor;
 }
 
-.connected-build-phases li:hover .practice-card-image,
 .connected-build-phases li:focus-within .practice-card-image {
   opacity: 1;
   clip-path: inset(0);
   transform: scale(1);
 }
 
-.connected-build-phases li:hover .practice-card-copy,
 .connected-build-phases li:focus-within .practice-card-copy {
   color: var(--white);
 }
 
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .connected-build-phases li:hover .practice-card-image {
+    opacity: 1;
+    clip-path: inset(0);
+    transform: scale(1);
+  }
+
+  .connected-build-phases li:hover .practice-card-copy {
+    color: var(--white);
+  }
+
   .connected-build-phases {
     display: flex;
   }
 
   .connected-build-phases li {
     flex: 1 1 0;
-    transition: flex 640ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: flex 340ms var(--ease-out);
   }
 
   .connected-build-phases:has(li:hover) li,
@@ -5821,7 +5860,11 @@ main[data-motion-page] :is(h1, h2) {
   text-align: left;
   grid-template-columns: 2.4rem 1fr auto;
   gap: 0.75rem;
-  transition: padding 220ms var(--ease-out), background 220ms var(--ease-out), color 220ms var(--ease-out);
+  transition:
+    padding 220ms var(--ease-out),
+    background 180ms ease,
+    color 180ms ease,
+    transform 140ms var(--ease-out);
 }
 
 .video-service-list button > span {
@@ -5839,7 +5882,6 @@ main[data-motion-page] :is(h1, h2) {
   transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
 }
 
-.video-service-list button:hover,
 .video-service-list button:focus-visible,
 .video-service-list button[aria-pressed="true"] {
   padding-inline: 0.8rem;
@@ -5847,11 +5889,23 @@ main[data-motion-page] :is(h1, h2) {
   color: var(--white);
 }
 
-.video-service-list button:hover i,
 .video-service-list button:focus-visible i,
 .video-service-list button[aria-pressed="true"] i {
   opacity: 1;
   transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .video-service-list button:hover {
+    padding-inline: 0.8rem;
+    background: var(--stage);
+    color: var(--white);
+  }
+
+  .video-service-list button:hover i {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Footer hierarchy and fit */
@@ -6162,11 +6216,17 @@ main[data-motion-page] :is(h1, h2) {
   font-size: 0.76rem;
   font-weight: 850;
   text-decoration: none;
+  transition: transform 140ms var(--ease-out);
 }
 
-.project-mobile-card:hover .project-mobile-media img,
 .project-mobile-card:focus-within .project-mobile-media img {
   transform: scale(1.035);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-mobile-card:hover .project-mobile-media img {
+    transform: scale(1.035);
+  }
 }
 
 @media (min-width: 640px) and (max-width: 899px) {
@@ -6214,7 +6274,7 @@ main[data-motion-page] :is(h1, h2) {
     content: "";
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform 440ms var(--ease-out);
+    transition: transform 240ms var(--ease-out);
     inset: 0;
   }
 
@@ -6226,7 +6286,6 @@ main[data-motion-page] :is(h1, h2) {
     background: var(--signal-yellow);
   }
 
-  .project-showcase-list li:hover::before,
   .project-showcase-list li:focus-within::before,
   .project-showcase-list li[data-active="true"]::before {
     transform: scaleX(1);
@@ -6243,10 +6302,12 @@ main[data-motion-page] :is(h1, h2) {
     grid-template-columns: 2.75rem minmax(0, 1fr) auto 1.5rem;
     gap: 1rem;
     text-decoration: none;
-    transition: color 260ms var(--ease-out), padding 430ms var(--ease-out);
+    transition:
+      color 180ms ease,
+      padding 220ms var(--ease-out),
+      transform 140ms var(--ease-out);
   }
 
-  .project-showcase-list li:hover a,
   .project-showcase-list li:focus-within a,
   .project-showcase-list li[data-active="true"] a {
     padding-inline: 1.4rem 1rem;
@@ -6286,10 +6347,9 @@ main[data-motion-page] :is(h1, h2) {
     font-size: 1.25rem;
     opacity: 0;
     transform: translate(-0.45rem, 0.45rem);
-    transition: opacity 260ms var(--ease-out), transform 340ms var(--ease-out);
+    transition: opacity 160ms ease, transform 200ms var(--ease-out);
   }
 
-  .project-showcase-list li:hover .project-showcase-arrow,
   .project-showcase-list li:focus-within .project-showcase-arrow,
   .project-showcase-list li[data-active="true"] .project-showcase-arrow {
     opacity: 1;
@@ -6330,9 +6390,9 @@ main[data-motion-page] :is(h1, h2) {
     clip-path: inset(0 0 100% 0);
     transform: scale(1.055);
     transition:
-      opacity 280ms var(--ease-out),
-      clip-path 620ms var(--ease-out),
-      transform 850ms var(--ease-out);
+      opacity 180ms ease,
+      clip-path 360ms var(--ease-out),
+      transform 520ms var(--ease-out);
   }
 
   .project-showcase-stage-media img[data-active="true"],
@@ -6430,6 +6490,22 @@ main[data-motion-page] :is(h1, h2) {
     font-size: 0.62rem;
     font-weight: 900;
     letter-spacing: 0.12em;
+  }
+}
+
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .project-showcase-list li:hover::before {
+    transform: scaleX(1);
+  }
+
+  .project-showcase-list li:hover a {
+    padding-inline: 1.4rem 1rem;
+    color: var(--stage);
+  }
+
+  .project-showcase-list li:hover .project-showcase-arrow {
+    opacity: 1;
+    transform: none;
   }
 }
 

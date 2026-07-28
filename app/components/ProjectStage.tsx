@@ -21,70 +21,70 @@ export function ProjectStage({ projects }: ProjectStageProps) {
 
     void import("gsap")
       .then(({ default: gsap }) => {
-      const section = sectionRef.current;
-      const list = listRef.current;
-      const preview = cursorPreviewRef.current;
-      if (!active || !section || !list || !preview) return;
+        const section = sectionRef.current;
+        const list = listRef.current;
+        const preview = cursorPreviewRef.current;
+        if (!active || !section || !list || !preview) return;
 
-      const finePointer = window.matchMedia(
-        "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
-      );
-      if (!finePointer.matches) return;
-
-      const moveX = gsap.quickTo(preview, "x", { duration: 0.5, ease: "power3.out" });
-      const moveY = gsap.quickTo(preview, "y", { duration: 0.5, ease: "power3.out" });
-      const rotate = gsap.quickTo(preview, "rotation", { duration: 0.7, ease: "power3.out" });
-
-      const handlePointerMove = (event: PointerEvent) => {
-        const sectionBounds = section.getBoundingClientRect();
-        const previewBounds = preview.getBoundingClientRect();
-        const x = gsap.utils.clamp(
-          12,
-          Math.max(12, sectionBounds.width - previewBounds.width - 12),
-          event.clientX - sectionBounds.left + 24,
+        const finePointer = window.matchMedia(
+          "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
         );
-        const y = gsap.utils.clamp(
-          110,
-          Math.max(110, sectionBounds.height - previewBounds.height - 24),
-          event.clientY - sectionBounds.top - previewBounds.height * 0.48,
-        );
+        if (!finePointer.matches) return;
 
-        moveX(x);
-        moveY(y);
-        rotate(gsap.utils.clamp(-2.4, 2.4, (event.movementX || 0) * 0.16));
-      };
+        const moveX = gsap.quickTo(preview, "x", { duration: 0.32, ease: "power3.out" });
+        const moveY = gsap.quickTo(preview, "y", { duration: 0.32, ease: "power3.out" });
+        const rotate = gsap.quickTo(preview, "rotation", { duration: 0.4, ease: "power3.out" });
 
-      const showPreview = () => {
-        gsap.to(preview, {
-          autoAlpha: 1,
-          scale: 1,
-          duration: 0.34,
-          ease: "power3.out",
-          overwrite: true,
-        });
-      };
+        const handlePointerMove = (event: PointerEvent) => {
+          const sectionBounds = section.getBoundingClientRect();
+          const previewBounds = preview.getBoundingClientRect();
+          const x = gsap.utils.clamp(
+            12,
+            Math.max(12, sectionBounds.width - previewBounds.width - 12),
+            event.clientX - sectionBounds.left + 24,
+          );
+          const y = gsap.utils.clamp(
+            110,
+            Math.max(110, sectionBounds.height - previewBounds.height - 24),
+            event.clientY - sectionBounds.top - previewBounds.height * 0.48,
+          );
 
-      const hidePreview = () => {
-        gsap.to(preview, {
-          autoAlpha: 0,
-          scale: 0.9,
-          rotation: 0,
-          duration: 0.48,
-          ease: "power2.inOut",
-          overwrite: true,
-        });
-      };
+          moveX(x);
+          moveY(y);
+          rotate(gsap.utils.clamp(-2.4, 2.4, (event.movementX || 0) * 0.16));
+        };
 
-      list.addEventListener("pointermove", handlePointerMove);
-      list.addEventListener("pointerenter", showPreview);
-      list.addEventListener("pointerleave", hidePreview);
+        const showPreview = () => {
+          gsap.to(preview, {
+            autoAlpha: 1,
+            scale: 1,
+            duration: 0.22,
+            ease: "power3.out",
+            overwrite: true,
+          });
+        };
 
-      cleanup = () => {
-        list.removeEventListener("pointermove", handlePointerMove);
-        list.removeEventListener("pointerenter", showPreview);
-        list.removeEventListener("pointerleave", hidePreview);
-        gsap.killTweensOf(preview);
-      };
+        const hidePreview = () => {
+          gsap.to(preview, {
+            autoAlpha: 0,
+            scale: 0.9,
+            rotation: 0,
+            duration: 0.16,
+            ease: "power3.out",
+            overwrite: true,
+          });
+        };
+
+        list.addEventListener("pointermove", handlePointerMove);
+        list.addEventListener("pointerenter", showPreview);
+        list.addEventListener("pointerleave", hidePreview);
+
+        cleanup = () => {
+          list.removeEventListener("pointermove", handlePointerMove);
+          list.removeEventListener("pointerenter", showPreview);
+          list.removeEventListener("pointerleave", hidePreview);
+          gsap.killTweensOf(preview);
+        };
       })
       .catch((error: unknown) => {
         if (active) console.warn("Project hover enhancement unavailable.", error);
