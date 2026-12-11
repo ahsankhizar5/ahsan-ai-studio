@@ -1,166 +1,80 @@
-import { CopyEmail } from "./components/CopyEmail";
-import { ConnectedBuild } from "./components/ConnectedBuild";
-import { HomepageHero } from "./components/HomepageHero";
-import { MotionController } from "./components/MotionController";
-import { ProjectStage } from "./components/ProjectStage";
-import { SiteFooter } from "./components/SiteFooter";
-import { SiteHeader } from "./components/SiteHeader";
-import { ToolMarquee } from "./components/ToolMarquee";
-import {
-  engineeringProjects,
-  experience,
-  process,
-  profile,
-  recognition,
-  technicalCapabilities,
-  videoServices,
-} from "./data/profile";
-import { siteOrigin } from "./data/site";
-
-const proofSignals = [
-  `${profile.education.degree} · ${profile.education.institution}`,
-  experience.map(({ role }) => role).join(" · "),
-  recognition[0],
-  recognition[1],
-] as const;
-
-const featuredProjectNames = [
-  "DocuSync",
-  "PIGEON Reproduction",
-  "Audio Deepfake Detection System",
-  "Customer Behavior Profiling",
-  "Fraud Detection ML Pipeline",
-] as const;
-
-const featuredProjects = featuredProjectNames
-  .map((name) => engineeringProjects.find((project) => project.name === name))
-  .filter(
-    (project): project is (typeof engineeringProjects)[number] => Boolean(project),
-  );
-
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      name: profile.name,
-      url: siteOrigin,
-      image: `${siteOrigin}/og.png`,
-      email: `mailto:${profile.email}`,
-      address: { "@type": "PostalAddress", addressCountry: profile.location },
-      sameAs: [profile.links.linkedin, profile.links.github],
-    },
-    {
-      "@type": "ProfessionalService",
-      name: `${profile.name} professional services`,
-      url: siteOrigin,
-      email: `mailto:${profile.email}`,
-      areaServed: profile.location,
-      sameAs: [profile.links.linkedin, profile.links.github],
-    },
-  ],
-};
+import { ScrollProgressBar } from "@/components/ScrollProgressBar";
+import { ChapterRail } from "@/components/ChapterRail";
+import { HeroSection } from "@/components/HeroSection";
+import { DiscoverySection } from "@/components/DiscoverySection";
+import { StackSection } from "@/components/StackSection";
+import { ExperienceSection } from "@/components/ExperienceSection";
+import { StorySection } from "@/components/StorySection";
+import { RecognitionSection } from "@/components/RecognitionSection";
+import { FooterSection } from "@/components/FooterSection";
+import { SectionBlurJoint } from "@/components/SectionBlurJoint";
 
 export default function Home() {
   return (
-    <>
-      <a className="skip-link" href="#main-content">
-        Skip to main content
-      </a>
-      <SiteHeader activePage="home" />
+    <main className="w-full min-h-screen bg-[#141619] flex flex-col">
+      <ScrollProgressBar />
+      <ChapterRail />
+      {/* 1. Homepage Hero framed inside crisp dark border with rounded corners */}
+      <div className="w-full bg-[#141619] p-2.5 sm:p-3.5 lg:p-4">
+        <HeroSection />
+      </div>
 
-      <main id="main-content" className="conversion-home" data-motion-page="home">
-        <HomepageHero email={profile.email} location={profile.location} />
-
-        <section id="services" className="positioning-scene" aria-labelledby="positioning-title">
-          <div data-motion-reveal>
-            <h2 id="positioning-title">
-              Bring the problem. <span>Leave with something real.</span>
-            </h2>
-          </div>
-          <div>
-            <p>
-              I work across the system, product surface, and the story around it—without
-              splitting responsibility between technical and creative teams.
-            </p>
-            <strong>
-              One person.
-              <br />
-              One standard.
-            </strong>
-            <small className="positioning-depth">
-              Working depth: {technicalCapabilities.aiMl[0]} · {technicalCapabilities.backendProduct[0]} · {technicalCapabilities.backendProduct[6]}
-            </small>
-          </div>
-        </section>
-
-        <section className="credibility-rail" aria-label="Evidence before promises">
-          <strong>Evidence before promises</strong>
-          <ul>
-            {proofSignals.map((signal) => (
-              <li key={signal}>{signal}</li>
-            ))}
-          </ul>
-        </section>
-
-        <ToolMarquee />
-
-        <ProjectStage projects={featuredProjects} />
-
-        <ConnectedBuild videoServices={videoServices} />
-
-        <section id="process" className="unified-process" aria-labelledby="process-title">
-          <header data-motion-reveal>
-            <h2 id="process-title">A direct path from problem to proof.</h2>
-            <p>One shared method keeps engineering, product, and communication decisions aligned.</p>
-          </header>
-          <ol data-reveal-group>
-            {process.map((step, index) => (
-              <li key={step.name}>
-                <span>{index + 1}</span>
-                <h3>{step.name}</h3>
-                <p>{step.description}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="recognition-band" aria-label="Selected recognition">
-          <strong>Selected signals</strong>
-          {recognition.map((item) => (
-            <p key={item}>{item}</p>
-          ))}
-          <a href="/about">
-            Read the full background <span aria-hidden="true">→</span>
-          </a>
-        </section>
-
-        <section id="contact" className="red-noir-contact" aria-labelledby="contact-title">
-          <h2 id="contact-title" data-motion-reveal>
-            What should your AI product <span>make possible?</span>
-          </h2>
-          <div>
-            <p>
-              Send the problem, audience, constraints, and desired outcome. I will reply with the
-              clearest place to start.
-            </p>
-            <div className="red-noir-contact-actions">
-              <a href={`mailto:${profile.email}?subject=AI%20product%20project`}>
-                Start a project <span aria-hidden="true">↗</span>
-              </a>
-              <CopyEmail email={profile.email} />
-            </div>
-          </div>
-        </section>
-        <MotionController page="home" />
-      </main>
-
-      <SiteFooter />
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      {/* Hero outer frame (#141619) -> Selected Systems Deep Cool Gray (#1C1E22) */}
+      <SectionBlurJoint
+        fromDark="#141619"
+        toDark="#1C1E22"
+        fromLight="#141619"
+        toLight="#FCFCFC"
+        heightClass="h-6 sm:h-8"
       />
-    </>
+
+      {/* 2. Selected Systems on Deep Cool Gray (#1C1E22) */}
+      <DiscoverySection />
+
+      {/* 3. Tech Stack Frosted Freezing Blue (#054960) Glass Ribbon */}
+      <StackSection />
+
+      {/* 4. Industrial Experience on Crisp Ghost White (#FCFCFC) Architectural Plate */}
+      <ExperienceSection />
+
+      {/* Clean Freezing Blue Hairline Architectural Break -> Engineering Workflow Portal (#16191D) */}
+      <div
+        aria-hidden="true"
+        className="w-full h-[2px]"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(5,73,96,0.15) 0%, #054960 50%, rgba(5,73,96,0.15) 100%)",
+        }}
+      />
+
+      {/* 5. Engineering Workflow Two-Act Visual Climax */}
+      <StorySection />
+
+      {/* Workflow (#16191D) -> Deep Cool Gray Honors (#1F2126) */}
+      <SectionBlurJoint
+        fromDark="#16191D"
+        toDark="#1F2126"
+        fromLight="#FCFCFC"
+        toLight="#FCFCFC"
+        heightClass="h-6 sm:h-8"
+      />
+
+      {/* 6. Education & Recognition on Matte Cool Gray (#1F2126) */}
+      <RecognitionSection />
+
+      {/* Cool Gray Honors (#1F2126) -> Exact Freezing Blue Contact Pivot (#054960) */}
+      <SectionBlurJoint
+        fromDark="#1F2126"
+        midDark="#123543"
+        toDark="#054960"
+        fromLight="#FCFCFC"
+        midLight="#7EA3B0"
+        toLight="#054960"
+        heightClass="h-10 sm:h-14"
+      />
+
+      {/* 7. Open to Roles, Contact Form & Closing Wordmark on Exact Freezing Blue (#054960) */}
+      <FooterSection />
+    </main>
   );
 }
