@@ -9,6 +9,8 @@ type BrushMode = "scratch" | "erase";
 
 const BRUSH_DIAMETER_PX = 132;
 const STROKE_PAUSE_MS = 700;
+const IDLE_RESET_MS = 4500;
+const IDLE_FADE_MS = 700;
 const MIN_STEP_PX = 5;
 const MAX_MASK_PATHS = 140;
 const MASK_GRID_W = 160;
@@ -89,6 +91,7 @@ export function HeroSection() {
   const heroRef = useRef<HTMLElement | null>(null);
   const heroBgLayerRef = useRef<HTMLDivElement | null>(null);
   const heroCopyColumnRef = useRef<HTMLDivElement | null>(null);
+  const revealLayerRef = useRef<HTMLDivElement | null>(null);
   const cursorRingRef = useRef<HTMLDivElement | null>(null);
   const maskGroupRef = useRef<SVGGElement | null>(null);
 
@@ -99,6 +102,8 @@ export function HeroSection() {
   const activeModeRef = useRef<BrushMode>("scratch");
   const lastMoveTimeRef = useRef<number>(0);
   const lastPointRef = useRef<{ x: number; y: number } | null>(null);
+  const idleTimerRef = useRef<number | null>(null);
+  const clearTimerRef = useRef<number | null>(null);
 
   const pointerRef = useRef({ tx: -9999, ty: -9999, cx: -9999, cy: -9999, active: false });
   const rafIdRef = useRef<number | null>(null);
@@ -164,10 +169,65 @@ export function HeroSection() {
     [ensureHitCanvas]
   );
 
+  const clearRevealCanvas = useCallback(() => {
+    const group = maskGroupRef.current;
+    if (group) {
+      while (group.firstChild) {
+        group.removeChild(group.firstChild);
+      }
+    }
+    const c = hitCanvasRef.current;
+    if (c) {
+      const ctx = c.getContext("2d", { willReadFrequently: true });
+      if (ctx) {
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(0, 0, MASK_GRID_W, MASK_GRID_H);
+      }
+    }
+    activePathRef.current = null;
+    activePathDataRef.current = "";
+    lastPointRef.current = null;
+    activeModeRef.current = "scratch";
+    setBrushMode("scratch");
+  }, []);
+
+  const scheduleIdleReset = useCallback(() => {
+    if (idleTimerRef.current !== null) {
+      window.clearTimeout(idleTimerRef.current);
+      idleTimerRef.current = null;
+    }
+    if (clearTimerRef.current !== null) {
+      window.clearTimeout(clearTimerRef.current);
+      clearTimerRef.current = null;
+    }
+    if (revealLayerRef.current) {
+      revealLayerRef.current.style.transition = "opacity 160ms ease-out";
+      revealLayerRef.current.style.opacity = "1";
+    }
+
+    idleTimerRef.current = window.setTimeout(() => {
+      idleTimerRef.current = null;
+      if (revealLayerRef.current) {
+        revealLayerRef.current.style.transition = `opacity ${IDLE_FADE_MS}ms ease-out`;
+        revealLayerRef.current.style.opacity = "0";
+      }
+      clearTimerRef.current = window.setTimeout(() => {
+        clearTimerRef.current = null;
+        clearRevealCanvas();
+        if (revealLayerRef.current) {
+          revealLayerRef.current.style.transition = "none";
+          revealLayerRef.current.style.opacity = "1";
+        }
+      }, IDLE_FADE_MS);
+    }, IDLE_RESET_MS);
+  }, [clearRevealCanvas]);
+
   const beginStroke = useCallback(
     (x: number, y: number, rect: DOMRect, forcedMode?: BrushMode) => {
       const group = maskGroupRef.current;
       if (!group) return;
+
+      scheduleIdleReset();
 
       const mode: BrushMode =
         forcedMode ?? (sampleRevealed(x, y, rect) ? "erase" : "scratch");
@@ -194,7 +254,7 @@ export function HeroSection() {
       lastPointRef.current = { x, y };
       drawHitSegment(x, y, x + 0.1, y + 0.1, rect, mode);
     },
-    [drawHitSegment, sampleRevealed]
+    [drawHitSegment, sampleRevealed, scheduleIdleReset]
   );
 
   const runCursorLoop = useCallback(() => {
@@ -229,6 +289,12 @@ export function HeroSection() {
       if (rafIdRef.current !== null) {
         cancelAnimationFrame(rafIdRef.current);
         rafIdRef.current = null;
+      }
+      if (idleTimerRef.current !== null) {
+        window.clearTimeout(idleTimerRef.current);
+      }
+      if (clearTimerRef.current !== null) {
+        window.clearTimeout(clearTimerRef.current);
       }
     };
   }, []);
@@ -311,13 +377,14 @@ export function HeroSection() {
       const prev = lastPointRef.current;
       if (Math.hypot(x - prev.x, y - prev.y) < MIN_STEP_PX) return;
 
+      scheduleIdleReset();
       const nextD = `${activePathDataRef.current} L ${x.toFixed(1)} ${y.toFixed(1)}`;
       activePathDataRef.current = nextD;
       activePathRef.current.setAttribute("d", nextD);
       drawHitSegment(prev.x, prev.y, x, y, rect, activeModeRef.current);
       lastPointRef.current = { x, y };
     },
-    [beginStroke, drawHitSegment, runCursorLoop]
+    [beginStroke, drawHitSegment, runCursorLoop, scheduleIdleReset]
   );
 
   // Clicking on the open hero canvas instantaneously flips Scratch <-> Erase right where you are
@@ -464,9 +531,10 @@ export function HeroSection() {
       </div>
 
       {/* =================================================================== */}
-      {/* WORLD B: PERSISTENT SCRATCH / ERASE REVEAL LAYER                    */}
+      {/* WORLD B: PERSISTENT SCRATCH / ERASE REVEAL LAYER (RESETS AFTER 4.5S) */}
       {/* =================================================================== */}
       <div
+        ref={revealLayerRef}
         aria-hidden="true"
         className={`hero-voyager-reveal-layer z-[15] flex flex-col justify-between ${
           isLight ? "bg-[#054960] text-[#FCFCFC]" : "bg-[#FCFCFC] text-[#3E4044]"

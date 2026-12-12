@@ -149,26 +149,27 @@ export function FooterSection() {
       className="relative w-full overflow-hidden text-[#FCFCFC]"
     >
       {/* =================================================================== */}
-      {/* UPPER CTA BAND: Luminous Freezing Blue + Electric Cyan + Ghost Card */}
+      {/* UPPER CTA BAND: Seamless Vertical Freezing Blue -> #082433 Edge     */}
       {/* =================================================================== */}
       <div
         className="relative w-full overflow-hidden"
         style={{
+          // Pure vertical gradient so bottom edge is uniform #082433 left-to-right (zero seam into horizon!)
           background:
-            "linear-gradient(155deg, #066280 0%, #054960 46%, #092838 100%)",
+            "linear-gradient(180deg, #065E7B 0%, #054960 52%, #082433 100%)",
         }}
       >
         {/* Top-Right Bright Glacier Cyan Light Bloom */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-28 -right-24 w-[540px] h-[540px] rounded-full blur-3xl opacity-75"
+          className="pointer-events-none absolute -top-28 -right-24 w-[520px] h-[440px] rounded-full blur-3xl opacity-70"
           style={{
             background:
-              "radial-gradient(circle, rgba(56, 189, 248, 0.45) 0%, rgba(34, 211, 238, 0.20) 48%, rgba(5, 73, 96, 0) 76%)",
+              "radial-gradient(circle, rgba(56, 189, 248, 0.42) 0%, rgba(34, 211, 238, 0.16) 46%, rgba(5, 73, 96, 0) 74%)",
           }}
         />
 
-        <div className="relative z-10 w-full max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14 pt-14 sm:pt-20 pb-14 sm:pb-16">
+        <div className="relative z-10 w-full max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14 pt-14 sm:pt-20 pb-12 sm:pb-16">
           <div
             className={`grid grid-cols-1 lg:grid-cols-12 gap-12 items-center transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
@@ -198,21 +199,10 @@ export function FooterSection() {
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <a
-                  href="/Ahsan-Khizar-CV.pdf"
-                  download="Ahsan-Khizar-CV.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full border border-[#38BDF8] bg-[#38BDF8] text-[#041E2B] font-mono text-[10px] font-bold tracking-[0.18em] uppercase hover:bg-[#7DD3FC] hover:border-[#7DD3FC] transition-colors duration-200 shadow-[0_10px_28px_rgba(56,189,248,0.34)]"
-                >
-                  <span>DOWNLOAD CV</span>
-                  <span aria-hidden="true">&darr;</span>
-                </a>
-
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2.5 px-5 py-3 rounded-full border border-[#7DD3FC]/55 bg-[#042330]/55 backdrop-blur-md text-[#FCFCFC] font-mono text-[10px] font-bold tracking-[0.13em] uppercase cursor-pointer hover:bg-[#FCFCFC] hover:text-[#054960] hover:border-[#FCFCFC] transition-colors duration-200"
+                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full border border-[#FCFCFC] bg-[#FCFCFC] text-[#054960] font-mono text-[10px] font-bold tracking-[0.15em] uppercase cursor-pointer hover:bg-[#E0F7FF] hover:border-[#E0F7FF] transition-colors duration-200 shadow-[0_10px_28px_rgba(4,24,36,0.28)]"
                 >
                   <span>{copiedEmail ? "COPIED TO CLIPBOARD" : EMAIL_ADDRESS}</span>
                 </button>
@@ -336,9 +326,9 @@ export function FooterSection() {
       </div>
 
       {/* =================================================================== */}
-      {/* FULL-BLEED EXACT SUKOYA-LAYOUT FOOTER (ZERO ROUNDED CORNERS)        */}
+      {/* FULL-BLEED EXACT SUKOYA-LAYOUT FOOTER (ZERO GAP, ZERO SEAM)         */}
       {/* =================================================================== */}
-      <div className="relative w-full bg-[#080D12] overflow-hidden">
+      <div className="relative w-full -mt-px bg-[#082433] overflow-hidden">
         {/* Parallax Freezing-Blue Twilight Horizon Backdrop */}
         <div
           ref={horizonBgRef}
@@ -351,20 +341,12 @@ export function FooterSection() {
             alt=""
             className="w-full h-full object-cover object-center"
           />
-          {/* Smooth Top Dissolution From Freezing Blue CTA (#092838) Into Starry Sky */}
-          <div
-            className="absolute inset-x-0 top-0 h-36 sm:h-44"
-            style={{
-              background:
-                "linear-gradient(180deg, #092838 0%, rgba(9, 40, 56, 0.72) 38%, rgba(9, 40, 56, 0) 100%)",
-            }}
-          />
           {/* Deep Foreground Valley Dissolution Matching Sukoya Exact Bottom Contrast */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(6, 28, 40, 0.08) 0%, rgba(6, 28, 40, 0.02) 42%, rgba(8, 13, 18, 0.74) 68%, #080D12 91%)",
+                "linear-gradient(180deg, #082433 0%, rgba(8, 36, 51, 0.85) 14%, rgba(8, 36, 51, 0.12) 34%, rgba(8, 13, 18, 0.72) 68%, #080D12 91%)",
             }}
           />
         </div>
