@@ -25,7 +25,7 @@ const HONOR_BANDS: HonorBand[] = [
     year: "2022 - 2026",
     objectSrc: "/images/dk-prism.png",
     objectAlt: "3D iridescent chrome and crystal prism",
-    objectAlignClass: "left-[24%] sm:left-[28%]",
+    objectAlignClass: "left-[54%] sm:left-[44%] lg:left-[28%]",
     haloColor: "rgba(5, 73, 96, 0.45)",
     scrollSlideDir: 1,
   },
@@ -36,7 +36,7 @@ const HONOR_BANDS: HonorBand[] = [
     year: "2026",
     objectSrc: "/images/dk-trophy.png",
     objectAlt: "3D iridescent chrome and prism glass award trophy",
-    objectAlignClass: "left-[32%] sm:left-[36%]",
+    objectAlignClass: "left-[54%] sm:left-[44%] lg:left-[36%]",
     haloColor: "rgba(108, 195, 220, 0.28)",
     scrollSlideDir: -1,
   },
@@ -48,7 +48,7 @@ const HONOR_BANDS: HonorBand[] = [
     year: "2026",
     objectSrc: "/images/dk-spark.png",
     objectAlt: "3D iridescent crystal optical spark object",
-    objectAlignClass: "left-[50%] sm:left-[54%]",
+    objectAlignClass: "left-[54%] sm:left-[48%] lg:left-[54%]",
     haloColor: "rgba(5, 73, 96, 0.55)",
     scrollSlideDir: 1,
   },
@@ -60,7 +60,7 @@ const HONOR_BANDS: HonorBand[] = [
     year: "2018 - 2026",
     objectSrc: "/images/dk-scholar.png",
     objectAlt: "3D iridescent chrome crystal compass star and laurel emblem",
-    objectAlignClass: "left-[38%] sm:left-[42%]",
+    objectAlignClass: "left-[54%] sm:left-[46%] lg:left-[42%]",
     haloColor: "rgba(108, 195, 220, 0.32)",
     scrollSlideDir: -1,
   },
@@ -285,7 +285,7 @@ export function RecognitionSection() {
 
                     <div
                       aria-hidden="true"
-                      className={`pointer-events-none absolute top-1/2 ${band.objectAlignClass} w-[112px] h-[112px] sm:w-[152px] sm:h-[152px] lg:w-[184px] lg:h-[184px] will-change-transform transition-all duration-500 ease-[cubic-bezier(0.22,1.28,0.36,1)]`}
+                      className={`pointer-events-none absolute top-1/2 ${band.objectAlignClass} w-[96px] h-[96px] sm:w-[144px] sm:h-[144px] lg:w-[184px] lg:h-[184px] will-change-transform transition-all duration-500 ease-[cubic-bezier(0.22,1.28,0.36,1)]`}
                       style={{
                         opacity: isActive ? 1 : 0,
                         transform: isActive

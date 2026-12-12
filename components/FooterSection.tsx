@@ -292,7 +292,7 @@ export function FooterSection() {
                 />
               </label>
 
-              <div className="flex items-center justify-between gap-4 pt-1">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                 <button
                   type="submit"
                   className="inline-flex items-center gap-3 px-6 py-2.5 rounded-full border border-[#FCFCFC] bg-[#FCFCFC] text-[#054960] font-mono text-[10px] font-bold tracking-[0.18em] uppercase cursor-pointer hover:bg-[#3E4044] hover:border-[#3E4044] hover:text-[#FCFCFC] transition-colors duration-200"
@@ -313,7 +313,7 @@ export function FooterSection() {
         <div className="pt-4 sm:pt-8 pb-5 sm:pb-7 select-none overflow-hidden">
           <p
             ref={wordmarkRef}
-            className="uppercase leading-[0.86] tracking-[-0.02em] text-center whitespace-nowrap will-change-transform text-[clamp(1.85rem,8.4vw,7.6rem)] text-[#FCFCFC]"
+            className="uppercase leading-[0.86] tracking-[-0.02em] text-center whitespace-nowrap will-change-transform text-[clamp(2rem,10.2vw,7.6rem)] text-[#FCFCFC]"
             style={{ fontFamily: "var(--font-display)" }}
           >
             AHSAN KHIZAR
@@ -321,7 +321,7 @@ export function FooterSection() {
         </div>
 
         {/* Clean Single-Line Closing Colophon */}
-        <div className="pt-4 border-t border-[#FCFCFC]/18 flex items-center justify-between font-mono text-[9.5px] tracking-[0.18em] uppercase text-[#B5DAE5]">
+        <div className="pt-4 pb-12 lg:pb-0 border-t border-[#FCFCFC]/18 flex flex-wrap items-center justify-between gap-2 font-mono text-[9.5px] tracking-[0.18em] uppercase text-[#B5DAE5]">
           <span>&copy; 2026 AHSAN KHIZAR</span>
           <span>AHSANKHIZAR.ME</span>
         </div>

@@ -377,8 +377,17 @@ export function HeroSection() {
           className="absolute inset-0"
           style={{
             background: isLight
-              ? "linear-gradient(108deg, rgba(252,252,252,0.88) 0%, rgba(252,252,252,0.52) 44%, rgba(252,252,252,0) 74%)"
-              : "linear-gradient(108deg, rgba(5,73,96,0.68) 0%, rgba(5,73,96,0.34) 44%, rgba(16,24,28,0.08) 74%)",
+              ? "linear-gradient(108deg, rgba(252,252,252,0.92) 0%, rgba(252,252,252,0.6) 48%, rgba(252,252,252,0.08) 78%)"
+              : "linear-gradient(108deg, rgba(5,73,96,0.74) 0%, rgba(5,73,96,0.42) 48%, rgba(16,24,28,0.12) 78%)",
+          }}
+        />
+        {/* Subtle mobile/tablet bottom-left legibility veil so copy stays razor sharp over the eye */}
+        <div
+          className="lg:hidden absolute inset-0"
+          style={{
+            background: isLight
+              ? "linear-gradient(180deg, rgba(252,252,252,0.52) 0%, rgba(252,252,252,0.34) 45%, rgba(252,252,252,0.86) 100%)"
+              : "linear-gradient(180deg, rgba(5,45,60,0.45) 0%, rgba(10,18,24,0.32) 45%, rgba(12,18,22,0.88) 100%)",
           }}
         />
       </div>
@@ -472,9 +481,9 @@ export function HeroSection() {
         />
       </div>
 
-      {/* Top Navigation: Left 2-line menu, Center brand label, Right Light/Dark toggle + SELECTED BUILDS */}
-      <header className="relative z-40 w-full px-5 sm:px-10 lg:px-14 pt-6 sm:pt-9 pb-4 flex items-center justify-between gap-2 md:grid md:grid-cols-3">
-        <div className="shrink-0 md:justify-self-start">
+      {/* Top Navigation: Left 2-line menu, Center brand label, Right Light/Dark toggle + OPEN TO ROLES */}
+      <header className="relative z-40 w-full px-4 sm:px-10 lg:px-14 pt-5 sm:pt-8 lg:pt-9 pb-3 sm:pb-4 flex items-center justify-between gap-2 lg:grid lg:grid-cols-3">
+        <div className="shrink-0 lg:justify-self-start">
           <button
             type="button"
             onClick={openGlobalNav}
@@ -485,22 +494,22 @@ export function HeroSection() {
             }`}
           >
             <span
-              className={`block h-[1.5px] w-6 transition-all duration-200 ease-out group-hover:w-7 ${
+              className={`block h-[1.5px] w-5 sm:w-6 transition-all duration-200 ease-out group-hover:w-7 ${
                 isLight ? "bg-[#0A0A0C]" : "bg-[#F5F0E8]"
               }`}
             />
             <span
-              className={`block h-[1.5px] w-4 group-hover:w-6 transition-all duration-200 ease-out ${
+              className={`block h-[1.5px] w-3.5 sm:w-4 group-hover:w-6 transition-all duration-200 ease-out ${
                 isLight ? "bg-[#0A0A0C]" : "bg-[#F5F0E8]"
               }`}
             />
           </button>
         </div>
 
-        <div className="min-w-0 md:justify-self-center text-center">
+        <div className="min-w-0 lg:justify-self-center text-left sm:text-center">
           <Link
             href="/"
-            className={`inline-block text-[11px] sm:text-[13.5px] font-extrabold tracking-[0.16em] sm:tracking-[0.24em] uppercase hover:opacity-75 transition-opacity duration-150 whitespace-nowrap focus-visible:outline-1 focus-visible:outline-offset-4 ${
+            className={`inline-block text-[10.5px] sm:text-[13px] lg:text-[13.5px] font-extrabold tracking-[0.14em] sm:tracking-[0.22em] lg:tracking-[0.24em] uppercase hover:opacity-75 transition-opacity duration-150 whitespace-nowrap focus-visible:outline-1 focus-visible:outline-offset-4 ${
               isLight
                 ? "text-[#050507] drop-shadow-[0_1px_10px_rgba(245,240,232,0.9)] focus-visible:outline-[#0A0A0C]"
                 : "text-[#FFFFFF] drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] focus-visible:outline-[#F5F0E8]"
@@ -510,7 +519,7 @@ export function HeroSection() {
           </Link>
         </div>
 
-        <div className="shrink-0 md:justify-self-end flex items-center gap-2 sm:gap-3">
+        <div className="shrink-0 lg:justify-self-end flex items-center gap-1.5 sm:gap-3">
           <button
             type="button"
             onClick={toggleTheme}
@@ -518,7 +527,7 @@ export function HeroSection() {
             aria-label={isLight ? "Switch to dark mode" : "Switch to light mode"}
             title={isLight ? "Switch to dark mode" : "Switch to light mode"}
             data-testid="theme-toggle"
-            className={`inline-flex items-center gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 border rounded-full text-[9px] sm:text-[9.5px] font-mono font-semibold tracking-[0.14em] uppercase transition-colors duration-200 whitespace-nowrap cursor-pointer focus-visible:outline-1 focus-visible:outline-offset-4 ${
+            className={`inline-flex items-center gap-2 px-2 sm:px-3.5 py-1.5 sm:py-2 border rounded-full text-[9px] sm:text-[9.5px] font-mono font-semibold tracking-[0.14em] uppercase transition-colors duration-200 whitespace-nowrap cursor-pointer focus-visible:outline-1 focus-visible:outline-offset-4 ${
               isLight
                 ? "border-[#3E4044]/25 bg-[#FCFCFC]/85 text-[#3E4044] hover:bg-[#3E4044] hover:text-[#FCFCFC] focus-visible:outline-[#3E4044]"
                 : "border-[#FCFCFC]/28 bg-[#054960]/45 backdrop-blur-sm text-[#FCFCFC] hover:border-[#FCFCFC] hover:bg-[#FCFCFC]/15 focus-visible:outline-[#FCFCFC]"
@@ -543,22 +552,24 @@ export function HeroSection() {
               e.preventDefault();
               document.getElementById("footer")?.scrollIntoView({ behavior: "smooth", block: "start" });
             }}
-            className={`inline-flex items-center justify-center gap-2 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full border text-[9px] sm:text-[9.5px] font-mono font-bold tracking-[0.14em] sm:tracking-[0.18em] uppercase transition-colors duration-150 whitespace-nowrap focus-visible:outline-1 focus-visible:outline-offset-4 ${
+            className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-1.5 sm:py-2 rounded-full border text-[8.5px] sm:text-[9.5px] font-mono font-bold tracking-[0.12em] sm:tracking-[0.18em] uppercase transition-colors duration-150 whitespace-nowrap focus-visible:outline-1 focus-visible:outline-offset-4 ${
               isLight
                 ? "border-[#054960] bg-[#054960] text-[#FCFCFC] hover:bg-[#3E4044] hover:border-[#3E4044] focus-visible:outline-[#054960]"
                 : "border-[#FCFCFC] bg-[#FCFCFC] text-[#054960] hover:bg-[#054960] hover:text-[#FCFCFC] hover:border-[#6CC3DC] focus-visible:outline-[#FCFCFC]"
             }`}
           >
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#4BA8C7]" aria-hidden="true" />
-            <span>OPEN TO ROLES</span>
+            <span>
+              <span className="hidden min-[400px]:inline">OPEN TO </span>ROLES
+            </span>
           </a>
         </div>
       </header>
 
-      {/* Mid-Left Vertical Progress Indicator Rail */}
+      {/* Mid-Left Vertical Progress Indicator Rail (Desktop lg+ so it never crowds tablet copy) */}
       <div
         aria-hidden="true"
-        className="hidden md:flex flex-col items-center gap-2.5 absolute left-6 sm:left-10 lg:left-14 top-1/2 -translate-y-1/2 z-20"
+        className="hidden lg:flex flex-col items-center gap-2.5 absolute left-6 sm:left-10 lg:left-14 top-1/2 -translate-y-1/2 z-20"
       >
         <span className={`block w-3 h-[1.5px] ${isLight ? "bg-[#054960]" : "bg-[#6CC3DC]"}`} />
         <span className={`block w-1.5 h-[1px] ${isLight ? "bg-[#3E4044]/35" : "bg-[#FCFCFC]/35"}`} />
@@ -706,7 +717,7 @@ export function HeroSection() {
               </span>
             </div>
 
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-2">
               {LIVE_SYSTEMS.map((sys) => {
                 const accent = isLight ? "#054960" : "#6CC3DC";
                 const border = isLight
@@ -723,7 +734,7 @@ export function HeroSection() {
                     }`}
                   >
                     <div
-                      className="hero-strip-frame aspect-[3/4] w-full rounded-sm"
+                      className="hero-strip-frame aspect-[16/10] sm:aspect-[3/4] w-full rounded-md sm:rounded-sm"
                       style={{
                         border: `1px solid ${border}`,
                         boxShadow: isLight

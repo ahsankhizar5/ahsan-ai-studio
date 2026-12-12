@@ -118,7 +118,7 @@ export function SiteNavbar() {
 
   return (
     <>
-      {/* Sleek Frosted Glassmorphism Floating Trigger When Scrolled Below Hero */}
+      {/* Sleek Frosted Glassmorphism Floating Trigger: Bottom-Right Thumb Pill on Mobile/Tablet, Top-Left on Desktop (Never Covers Section Headings!) */}
       {!menuOpen && (
         <button
           type="button"
@@ -130,14 +130,14 @@ export function SiteNavbar() {
             backdropFilter: "blur(20px) saturate(160%)",
             WebkitBackdropFilter: "blur(20px) saturate(160%)",
           }}
-          className={`fixed top-5 left-5 sm:left-8 z-[60] inline-flex items-center gap-2.5 px-4 py-2 rounded-full border font-mono text-[9.5px] font-bold tracking-[0.2em] uppercase cursor-pointer transition-all duration-300 ${
+          className={`fixed bottom-5 right-5 lg:bottom-auto lg:right-auto lg:top-5 lg:left-8 z-[60] inline-flex items-center gap-2.5 px-4 py-2.5 lg:py-2 rounded-full border font-mono text-[9.5px] font-bold tracking-[0.2em] uppercase cursor-pointer transition-all duration-300 ${
             showFloatingTrigger
               ? "opacity-100 translate-y-0 pointer-events-auto"
-              : "opacity-0 -translate-y-3 pointer-events-none"
+              : "opacity-0 translate-y-3 lg:-translate-y-3 pointer-events-none"
           } ${
             isLight
-              ? "bg-[#FCFCFC]/70 border-[#054960]/25 text-[#1A1D21] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_rgba(5,73,96,0.12)] hover:bg-[#054960]/90 hover:border-[#054960] hover:text-[#FCFCFC]"
-              : "bg-[#054960]/42 border-[#FCFCFC]/24 text-[#FCFCFC] shadow-[inset_0_1px_0_rgba(252,252,252,0.28),0_12px_32px_rgba(0,0,0,0.34)] hover:bg-[#054960]/80 hover:border-[#8AD4EA]/50"
+              ? "bg-[#FCFCFC]/85 border-[#054960]/28 text-[#1A1D21] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_rgba(5,73,96,0.18)] hover:bg-[#054960]/90 hover:border-[#054960] hover:text-[#FCFCFC]"
+              : "bg-[#054960]/68 lg:bg-[#054960]/42 border-[#FCFCFC]/28 text-[#FCFCFC] shadow-[inset_0_1px_0_rgba(252,252,252,0.28),0_12px_32px_rgba(0,0,0,0.42)] hover:bg-[#054960]/85 hover:border-[#8AD4EA]/50"
           }`}
         >
           <span className="flex flex-col gap-[3.5px]">
@@ -153,7 +153,7 @@ export function SiteNavbar() {
         <div
           id="site-nav-drawer"
           onMouseMove={handlePointerMove}
-          className={`fixed inset-0 z-[55] flex flex-col justify-between px-5 sm:px-10 lg:px-14 py-6 sm:py-8 transition-colors duration-300 ${
+          className={`fixed inset-0 z-[55] flex flex-col justify-between gap-4 overflow-y-auto px-5 sm:px-10 lg:px-14 py-6 sm:py-8 transition-colors duration-300 ${
             isLight ? "text-[#1A1D21]" : "text-[#FCFCFC]"
           }`}
           style={{
@@ -164,10 +164,10 @@ export function SiteNavbar() {
               : "linear-gradient(150deg, rgba(20,24,29,0.62) 0%, rgba(5,73,96,0.58) 100%)",
           }}
         >
-          {/* Floating Cursor-Following Rounded Glass Picture Preview On Top of Active Nav Text */}
+          {/* Floating Cursor-Following Rounded Glass Picture Preview (Desktop md+ only so touch taps stay crisp) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none fixed z-[58] w-[220px] sm:w-[270px] lg:w-[300px] aspect-[4/3] will-change-transform transition-[opacity,transform] duration-200 ease-out"
+            className="hidden md:block pointer-events-none fixed z-[58] w-[220px] sm:w-[270px] lg:w-[300px] aspect-[4/3] will-change-transform transition-[opacity,transform] duration-200 ease-out"
             style={{
               left: `${cursor.x}px`,
               top: `${cursor.y}px`,

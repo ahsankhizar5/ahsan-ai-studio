@@ -20,7 +20,7 @@ interface ProofAnchor {
 const PROOF_ANCHORS: ProofAnchor[] = [
   {
     id: "eer",
-    positionClass: "top-[12%] left-[4%] sm:top-[15%] sm:left-[5.5%] lg:left-[6.5%]",
+    positionClass: "top-[9%] left-[4%] sm:top-[15%] sm:left-[5.5%] lg:left-[6.5%] max-w-[43vw] sm:max-w-none",
     baseRotate: -1.6,
     cursorFactor: 18,
     exitStart: 0.04,
@@ -31,7 +31,7 @@ const PROOF_ANCHORS: ProofAnchor[] = [
   },
   {
     id: "tests",
-    positionClass: "top-[12%] right-[4%] sm:top-[15%] sm:right-[5.5%] lg:right-[6.5%]",
+    positionClass: "top-[9%] right-[4%] sm:top-[15%] sm:right-[5.5%] lg:right-[6.5%] max-w-[43vw] sm:max-w-none",
     baseRotate: 1.6,
     cursorFactor: 18,
     exitStart: 0.06,
@@ -42,7 +42,7 @@ const PROOF_ANCHORS: ProofAnchor[] = [
   },
   {
     id: "pintech",
-    positionClass: "bottom-[13%] left-[4%] sm:bottom-[15%] sm:left-[5.5%] lg:left-[6.5%]",
+    positionClass: "bottom-[14%] left-[4%] sm:bottom-[15%] sm:left-[5.5%] lg:left-[6.5%] max-w-[43vw] sm:max-w-none",
     baseRotate: 1.5,
     cursorFactor: 15,
     exitStart: 0.08,
@@ -53,7 +53,7 @@ const PROOF_ANCHORS: ProofAnchor[] = [
   },
   {
     id: "repos",
-    positionClass: "bottom-[13%] right-[4%] sm:bottom-[15%] sm:right-[5.5%] lg:right-[6.5%]",
+    positionClass: "bottom-[14%] right-[4%] sm:bottom-[15%] sm:right-[5.5%] lg:right-[6.5%] max-w-[43vw] sm:max-w-none",
     baseRotate: -1.5,
     cursorFactor: 15,
     exitStart: 0.1,
@@ -145,9 +145,9 @@ export function StorySection() {
       // Act 1: Centered 9:16 portrait expands smoothly to full-screen by p = 0.60
       const isCompact = vw < 640;
       const initH = isCompact
-        ? Math.min(vh * 0.44, 370)
+        ? Math.min(vh * 0.39, 315)
         : Math.min(vh * 0.56, 510);
-      const initW = Math.min(vw * 0.64, initH * (9 / 16));
+      const initW = Math.min(vw * 0.58, initH * (9 / 16));
 
       const expandT = easeInOutQuart(clamp01(p / 0.6));
       const padX = ((vw - initW) / 2) * (1 - expandT);
@@ -218,7 +218,8 @@ export function StorySection() {
 
         const tx = mx + cfg.exitX * t;
         const ty = my + cfg.exitY * t;
-        const rot = cfg.baseRotate + cfg.exitRotate * t;
+        const baseRot = isCompact ? 0 : cfg.baseRotate;
+        const rot = baseRot + cfg.exitRotate * t;
         const sc = 1 - 0.14 * t;
         const alpha = clamp01(1 - t * 1.15);
 
@@ -405,14 +406,14 @@ export function StorySection() {
           }}
           className={`pointer-events-none select-none absolute z-30 will-change-transform ${PROOF_ANCHORS[0].positionClass}`}
         >
-          <div className="flex items-center gap-2 font-mono text-[9.5px] sm:text-[10.5px] tracking-[0.22em] uppercase mb-1">
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#054960]" />
+          <div className="flex items-center gap-1.5 sm:gap-2 font-mono text-[8px] sm:text-[10.5px] tracking-[0.14em] sm:tracking-[0.22em] uppercase mb-1">
+            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#054960] shrink-0" />
             <span className={isLight ? "text-[#054960]" : "text-[#7CCCE3]"}>
-              01 &middot; SPEC &amp; CONTRACTS
+              01 &middot; <span className="hidden sm:inline">SPEC &amp; </span>CONTRACTS
             </span>
           </div>
           <p
-            className="text-[clamp(1.35rem,2.6vw,2.45rem)] leading-[0.92] tracking-[-0.02em]"
+            className="text-[clamp(0.95rem,3.6vw,2.45rem)] leading-[0.94] tracking-[-0.02em]"
             style={{ fontFamily: "var(--font-display)" }}
           >
             FAILURE MODES
@@ -420,7 +421,7 @@ export function StorySection() {
             FIRST
           </p>
           <p
-            className={`mt-2 font-mono text-[9.5px] tracking-[0.16em] uppercase ${
+            className={`hidden sm:block mt-2 font-mono text-[9.5px] tracking-[0.16em] uppercase ${
               isLight ? "text-[#3E4044]/75" : "text-[#A0A7B1]"
             }`}
           >
@@ -435,14 +436,14 @@ export function StorySection() {
           }}
           className={`pointer-events-none select-none absolute z-30 text-right will-change-transform ${PROOF_ANCHORS[1].positionClass}`}
         >
-          <div className="flex items-center justify-end gap-2 font-mono text-[9.5px] sm:text-[10.5px] tracking-[0.22em] uppercase mb-1">
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#4BA8C7]" />
+          <div className="flex items-center justify-end gap-1.5 sm:gap-2 font-mono text-[8px] sm:text-[10.5px] tracking-[0.14em] sm:tracking-[0.22em] uppercase mb-1">
+            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#4BA8C7] shrink-0" />
             <span className={isLight ? "text-[#054960]" : "text-[#7CCCE3]"}>
-              02 &middot; GUARDED PIPELINES
+              02 &middot; <span className="hidden sm:inline">GUARDED </span>PIPELINES
             </span>
           </div>
           <p
-            className="text-[clamp(1.35rem,2.6vw,2.45rem)] leading-[0.92] tracking-[-0.02em]"
+            className="text-[clamp(0.95rem,3.6vw,2.45rem)] leading-[0.94] tracking-[-0.02em]"
             style={{ fontFamily: "var(--font-display)" }}
           >
             HUMAN REVIEW
@@ -450,7 +451,7 @@ export function StorySection() {
             GATES
           </p>
           <p
-            className={`mt-2 font-mono text-[9.5px] tracking-[0.16em] uppercase ${
+            className={`hidden sm:block mt-2 font-mono text-[9.5px] tracking-[0.16em] uppercase ${
               isLight ? "text-[#3E4044]/75" : "text-[#A0A7B1]"
             }`}
           >
@@ -466,20 +467,21 @@ export function StorySection() {
           className={`pointer-events-none select-none absolute z-30 will-change-transform ${PROOF_ANCHORS[2].positionClass}`}
         >
           <p
-            className={`font-mono text-[9.5px] sm:text-[10.5px] tracking-[0.22em] uppercase mb-1 ${
+            className={`font-mono text-[8px] sm:text-[10.5px] tracking-[0.14em] sm:tracking-[0.22em] uppercase mb-1 ${
               isLight ? "text-[#054960]" : "text-[#7CCCE3]"
             }`}
           >
             03 &middot; VERIFICATION
           </p>
           <p
-            className="text-[clamp(1.35rem,2.5vw,2.35rem)] leading-[0.92] tracking-[-0.02em]"
+            className="text-[clamp(0.95rem,3.6vw,2.35rem)] leading-[0.94] tracking-[-0.02em]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            BENCHMARK <span className={isLight ? "text-[#054960]" : "text-[#6CC3DC]"}>/</span> TEST
+            BENCHMARK <span className={isLight ? "text-[#054960]" : "text-[#6CC3DC]"}>/</span>
+            <br className="sm:hidden" /> TEST
           </p>
           <p
-            className={`mt-2 font-mono text-[9.5px] tracking-[0.16em] uppercase ${
+            className={`hidden sm:block mt-2 font-mono text-[9.5px] tracking-[0.16em] uppercase ${
               isLight ? "text-[#3E4044]/75" : "text-[#A0A7B1]"
             }`}
           >
@@ -495,26 +497,26 @@ export function StorySection() {
           className={`pointer-events-none select-none absolute z-30 text-right will-change-transform ${PROOF_ANCHORS[3].positionClass}`}
         >
           <p
-            className={`font-mono text-[9.5px] sm:text-[10.5px] tracking-[0.22em] uppercase mb-1 ${
+            className={`font-mono text-[8px] sm:text-[10.5px] tracking-[0.14em] sm:tracking-[0.22em] uppercase mb-1 ${
               isLight ? "text-[#054960]" : "text-[#7CCCE3]"
             }`}
           >
-            04 &middot; PRODUCTION DELIVERY
+            04 &middot; <span className="hidden sm:inline">PRODUCTION </span>DELIVERY
           </p>
           <p
-            className="text-[clamp(1.35rem,2.5vw,2.35rem)] leading-[0.92] tracking-[0.02em]"
+            className="text-[clamp(0.95rem,3.6vw,2.35rem)] leading-[0.94] tracking-[0.02em]"
             style={{
               fontFamily: "var(--font-display)",
               color: "transparent",
               WebkitTextStroke: isLight
-                ? "1.2px rgba(62, 64, 68, 0.8)"
-                : "1.2px rgba(252, 252, 252, 0.8)",
+                ? "1.1px rgba(62, 64, 68, 0.85)"
+                : "1.1px rgba(252, 252, 252, 0.85)",
             }}
           >
             SHIP LIVE
           </p>
           <p
-            className={`mt-2 font-mono text-[9.5px] tracking-[0.16em] uppercase ${
+            className={`hidden sm:block mt-2 font-mono text-[9.5px] tracking-[0.16em] uppercase ${
               isLight ? "text-[#3E4044]/75" : "text-[#A0A7B1]"
             }`}
           >

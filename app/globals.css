@@ -106,6 +106,12 @@ html[data-theme="light"] body {
   user-select: none;
 }
 
+@media (max-width: 1023px) {
+  .hero-bg-img {
+    object-position: 74% center;
+  }
+}
+
 /* Voyager full-world reveal layer clipped by the crisp organic SVG liquid cloud mask */
 .hero-voyager-reveal-layer {
   position: absolute;

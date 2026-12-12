@@ -283,7 +283,7 @@ export function DiscoverySection() {
       {/* Main Editorial Container */}
       <div className="relative z-10 w-full max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14">
         {/* Field-Journal Header Row */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16 sm:mb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-end mb-10 sm:mb-16 lg:mb-20">
           <div className="lg:col-span-7">
             <h2
               className="uppercase leading-[0.9] tracking-[0.02em] text-[clamp(2.6rem,7vw,5.75rem)]"
@@ -309,7 +309,7 @@ export function DiscoverySection() {
         </div>
 
         {/* Asymmetric Editorial Grid of 5 Shipped Systems */}
-        <div className="grid grid-cols-12 gap-y-16 sm:gap-y-20 md:gap-x-8 lg:gap-x-10 items-start">
+        <div className="grid grid-cols-12 gap-y-12 sm:gap-y-16 lg:gap-y-20 md:gap-x-8 lg:gap-x-10 items-start">
           {ARCHIVE_ITEMS.map((item, idx) => {
             const isVisible = Boolean(revealedIds[item.id]);
             const accent = isLight ? "#054960" : "#6CC3DC";
@@ -421,8 +421,17 @@ export function DiscoverySection() {
                   </p>
                 </a>
 
-                {/* Quiet Source Code Link Below Description */}
-                <div className="mt-3.5 flex items-center gap-4 font-mono text-[9.5px] tracking-[0.16em] uppercase">
+                {/* Quiet Source Code + Mobile Live Link Below Description */}
+                <div className="mt-3.5 flex flex-wrap items-center gap-4 font-mono text-[9.5px] tracking-[0.16em] uppercase">
+                  <a
+                    href={item.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: accent }}
+                    className="md:hidden font-bold underline underline-offset-4"
+                  >
+                    OPEN LIVE &rarr;
+                  </a>
                   <a
                     href={item.repoUrl}
                     target="_blank"

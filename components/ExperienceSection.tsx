@@ -159,7 +159,7 @@ export function ExperienceSection() {
       }`}
     >
       {/* Top Monochrome Brutalist Architecture Banner */}
-      <div className="relative w-full h-[220px] sm:h-[270px] lg:h-[310px] overflow-hidden">
+      <div className="relative w-full h-[185px] sm:h-[260px] lg:h-[310px] overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           ref={archImgRef}
