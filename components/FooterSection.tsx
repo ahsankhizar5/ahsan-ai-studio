@@ -336,159 +336,165 @@ export function FooterSection() {
       </div>
 
       {/* =================================================================== */}
-      {/* EXACT SUKOYA-LAYOUT FOOTER IN WEBSITE PALETTE (FREEZING BLUE + ICE) */}
+      {/* FULL-BLEED EXACT SUKOYA-LAYOUT FOOTER (ZERO ROUNDED CORNERS)        */}
       {/* =================================================================== */}
-      <div className="relative w-full bg-[#092838] px-3 sm:px-6 lg:px-8 pb-16 lg:pb-7 pt-2">
-        <div className="relative w-full max-w-[1400px] mx-auto rounded-[18px] sm:rounded-[24px] overflow-hidden border border-[#7DD3FC]/22 bg-[#080D12] shadow-[0_32px_90px_rgba(0,0,0,0.52)]">
-          {/* Parallax Freezing-Blue Twilight Horizon Backdrop */}
+      <div className="relative w-full bg-[#080D12] overflow-hidden">
+        {/* Parallax Freezing-Blue Twilight Horizon Backdrop */}
+        <div
+          ref={horizonBgRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 will-change-transform"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/footer-horizon.jpg"
+            alt=""
+            className="w-full h-full object-cover object-center"
+          />
+          {/* Smooth Top Dissolution From Freezing Blue CTA (#092838) Into Starry Sky */}
           <div
-            ref={horizonBgRef}
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 will-change-transform"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/footer-horizon.jpg"
-              alt=""
-              className="w-full h-full object-cover object-center"
-            />
-            {/* Deep Foreground Valley Dissolution Matching Sukoya Exact Bottom Contrast */}
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(180deg, rgba(6, 28, 40, 0.14) 0%, rgba(6, 28, 40, 0.04) 42%, rgba(8, 13, 18, 0.72) 66%, #080D12 90%)",
-              }}
-            />
+            className="absolute inset-x-0 top-0 h-36 sm:h-44"
+            style={{
+              background:
+                "linear-gradient(180deg, #092838 0%, rgba(9, 40, 56, 0.72) 38%, rgba(9, 40, 56, 0) 100%)",
+            }}
+          />
+          {/* Deep Foreground Valley Dissolution Matching Sukoya Exact Bottom Contrast */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(6, 28, 40, 0.08) 0%, rgba(6, 28, 40, 0.02) 42%, rgba(8, 13, 18, 0.74) 68%, #080D12 91%)",
+            }}
+          />
+        </div>
+
+        <div className="relative z-10 w-full max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14 pt-10 sm:pt-12 pb-16 lg:pb-0 flex flex-col justify-between min-h-[560px] sm:min-h-[650px] lg:min-h-[720px]">
+          {/* Top Horizon Row: Minimal Circular Mark (Left) + Two-Tone Motto (Right) */}
+          <div className="flex items-center justify-between gap-4">
+            <button
+              type="button"
+              onClick={() => scrollToTarget("top")}
+              aria-label="Scroll to top"
+              className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border-[1.5px] border-[#FCFCFC]/85 text-[#FCFCFC] hover:bg-[#FCFCFC] hover:text-[#080D12] transition-colors duration-200 cursor-pointer"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 17L12 5l7 12" />
+                <path d="M8.5 13h7" />
+              </svg>
+            </button>
+
+            <p className="text-[12px] sm:text-[15px] font-extrabold tracking-[0.06em] uppercase text-right">
+              <span className="text-[#7DD3FC]">SHIP FAST.</span>{" "}
+              <span className="text-[#FCFCFC]">BUILD TO LAST.</span>
+            </p>
           </div>
 
-          <div className="relative z-10 w-full px-6 sm:px-10 lg:px-12 pt-7 sm:pt-9 pb-0 flex flex-col justify-between min-h-[540px] sm:min-h-[640px] lg:min-h-[720px]">
-            {/* Top Horizon Row: Minimal Circular Mark (Left) + Two-Tone Motto (Right) */}
-            <div className="flex items-center justify-between gap-4">
-              <button
-                type="button"
-                onClick={() => scrollToTarget("top")}
-                aria-label="Scroll to top"
-                className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border-[1.5px] border-[#FCFCFC]/85 text-[#FCFCFC] hover:bg-[#FCFCFC] hover:text-[#080D12] transition-colors duration-200 cursor-pointer"
-              >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
+          {/* Asymmetric Exact Sukoya 6 / 3 / 3 Directory Grid Sitting Over Dark Foreground */}
+          <div className="mt-36 sm:mt-48 lg:mt-56 grid grid-cols-1 sm:grid-cols-12 gap-8 sm:gap-7">
+            {/* MENU (Wide Left Column - 6 of 12 cols just like Sukoya) */}
+            <div className="sm:col-span-6 flex flex-col gap-3.5">
+              <div className="pb-2.5 border-b border-[#FCFCFC]/45">
+                <span className="text-[12.5px] sm:text-[13.5px] font-bold tracking-[0.04em] uppercase text-[#FCFCFC]">
+                  MENU
+                </span>
+              </div>
+              <ul className="flex flex-col gap-2">
+                {MENU_LINKS.map((item) => (
+                  <li key={item.label}>
+                    <button
+                      type="button"
+                      onClick={() => scrollToTarget(item.targetId)}
+                      className="text-[13.5px] sm:text-[14px] text-[#B8C7D2] hover:text-[#FCFCFC] transition-colors duration-150 cursor-pointer"
+                    >
+                      {item.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* SOCIALS (3 of 12 cols) */}
+            <div className="sm:col-span-3 flex flex-col gap-3.5">
+              <div className="pb-2.5 border-b border-[#FCFCFC]/45">
+                <span className="text-[12.5px] sm:text-[13.5px] font-bold tracking-[0.04em] uppercase text-[#FCFCFC]">
+                  SOCIALS
+                </span>
+              </div>
+              <ul className="grid grid-cols-2 sm:grid-cols-1 gap-x-4 gap-y-2">
+                {SOCIAL_LINKS.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[13.5px] sm:text-[14px] text-[#B8C7D2] hover:text-[#FCFCFC] transition-colors duration-150"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* RESOURCES (3 of 12 cols + Exact Rounded Outline Pill Button Below) */}
+            <div className="sm:col-span-3 flex flex-col gap-3.5">
+              <div className="pb-2.5 border-b border-[#FCFCFC]/45">
+                <span className="text-[12.5px] sm:text-[13.5px] font-bold tracking-[0.04em] uppercase text-[#FCFCFC]">
+                  RESOURCES
+                </span>
+              </div>
+              <ul className="flex flex-col gap-2">
+                {RESOURCE_LINKS.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      download={link.download ? "Ahsan-Khizar-CV.pdf" : undefined}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[13.5px] sm:text-[14px] text-[#B8C7D2] hover:text-[#FCFCFC] transition-colors duration-150"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="pt-4">
+                <button
+                  type="button"
+                  onClick={focusContactForm}
+                  className="inline-flex items-center justify-center px-5 py-2 rounded-full border border-[#FCFCFC]/65 bg-transparent text-[#FCFCFC] text-[12.5px] font-medium tracking-[0.01em] hover:bg-[#FCFCFC] hover:text-[#080D12] hover:border-[#FCFCFC] transition-colors duration-200 cursor-pointer"
                 >
-                  <path d="M5 17L12 5l7 12" />
-                  <path d="M8.5 13h7" />
-                </svg>
-              </button>
-
-              <p className="text-[12px] sm:text-[15px] font-extrabold tracking-[0.06em] uppercase text-right">
-                <span className="text-[#7DD3FC]">SHIP FAST.</span>{" "}
-                <span className="text-[#FCFCFC]">BUILD TO LAST.</span>
-              </p>
-            </div>
-
-            {/* Asymmetric Exact Sukoya 6 / 3 / 3 Directory Grid Sitting Over Dark Foreground */}
-            <div className="mt-36 sm:mt-48 lg:mt-56 grid grid-cols-1 sm:grid-cols-12 gap-8 sm:gap-7">
-              {/* MENU (Wide Left Column - 6 of 12 cols just like Sukoya) */}
-              <div className="sm:col-span-6 flex flex-col gap-3.5">
-                <div className="pb-2.5 border-b border-[#FCFCFC]/45">
-                  <span className="text-[12.5px] sm:text-[13.5px] font-bold tracking-[0.04em] uppercase text-[#FCFCFC]">
-                    MENU
-                  </span>
-                </div>
-                <ul className="flex flex-col gap-2">
-                  {MENU_LINKS.map((item) => (
-                    <li key={item.label}>
-                      <button
-                        type="button"
-                        onClick={() => scrollToTarget(item.targetId)}
-                        className="text-[13.5px] sm:text-[14px] text-[#B8C7D2] hover:text-[#FCFCFC] transition-colors duration-150 cursor-pointer"
-                      >
-                        {item.label}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* SOCIALS (3 of 12 cols) */}
-              <div className="sm:col-span-3 flex flex-col gap-3.5">
-                <div className="pb-2.5 border-b border-[#FCFCFC]/45">
-                  <span className="text-[12.5px] sm:text-[13.5px] font-bold tracking-[0.04em] uppercase text-[#FCFCFC]">
-                    SOCIALS
-                  </span>
-                </div>
-                <ul className="grid grid-cols-2 sm:grid-cols-1 gap-x-4 gap-y-2">
-                  {SOCIAL_LINKS.map((link) => (
-                    <li key={link.label}>
-                      <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[13.5px] sm:text-[14px] text-[#B8C7D2] hover:text-[#FCFCFC] transition-colors duration-150"
-                      >
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* RESOURCES (3 of 12 cols + Exact Rounded Outline Pill Button Below) */}
-              <div className="sm:col-span-3 flex flex-col gap-3.5">
-                <div className="pb-2.5 border-b border-[#FCFCFC]/45">
-                  <span className="text-[12.5px] sm:text-[13.5px] font-bold tracking-[0.04em] uppercase text-[#FCFCFC]">
-                    RESOURCES
-                  </span>
-                </div>
-                <ul className="flex flex-col gap-2">
-                  {RESOURCE_LINKS.map((link) => (
-                    <li key={link.label}>
-                      <a
-                        href={link.href}
-                        download={link.download ? "Ahsan-Khizar-CV.pdf" : undefined}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[13.5px] sm:text-[14px] text-[#B8C7D2] hover:text-[#FCFCFC] transition-colors duration-150"
-                      >
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="pt-4">
-                  <button
-                    type="button"
-                    onClick={focusContactForm}
-                    className="inline-flex items-center justify-center px-5 py-2 rounded-full border border-[#FCFCFC]/65 bg-transparent text-[#FCFCFC] text-[12.5px] font-medium tracking-[0.01em] hover:bg-[#FCFCFC] hover:text-[#080D12] hover:border-[#FCFCFC] transition-colors duration-200 cursor-pointer"
-                  >
-                    Send a message
-                  </button>
-                </div>
+                  Send a message
+                </button>
               </div>
             </div>
+          </div>
 
-            {/* Monumental Flush Bottom-Edge Wordmark (Exact Sukoya Bottom-Lit Silver Fade) */}
-            <div className="pt-8 sm:pt-10 pb-0 select-none overflow-hidden -mx-2 sm:-mx-4">
-              <p
-                ref={wordmarkRef}
-                className="uppercase leading-[0.80] tracking-[-0.025em] text-center whitespace-nowrap will-change-transform text-[clamp(2.25rem,11.1vw,9.25rem)] bg-clip-text text-transparent translate-y-[6%]"
-                style={{
-                  fontFamily: "var(--font-display)",
-                  backgroundImage:
-                    "linear-gradient(180deg, rgba(252, 252, 252, 0.03) 0%, rgba(252, 252, 252, 0.44) 48%, rgba(252, 252, 252, 0.96) 100%)",
-                }}
-              >
-                AHSAN KHIZAR
-              </p>
-            </div>
+          {/* Monumental Full-Width Bottom-Edge Wordmark (Exact Sukoya Bottom-Lit Silver Fade) */}
+          <div className="pt-8 sm:pt-10 pb-0 select-none overflow-hidden -mx-2 sm:-mx-4">
+            <p
+              ref={wordmarkRef}
+              className="uppercase leading-[0.80] tracking-[-0.025em] text-center whitespace-nowrap will-change-transform text-[clamp(2.25rem,11.1vw,9.4rem)] bg-clip-text text-transparent translate-y-[6%]"
+              style={{
+                fontFamily: "var(--font-display)",
+                backgroundImage:
+                  "linear-gradient(180deg, rgba(252, 252, 252, 0.03) 0%, rgba(252, 252, 252, 0.44) 48%, rgba(252, 252, 252, 0.96) 100%)",
+              }}
+            >
+              AHSAN KHIZAR
+            </p>
           </div>
         </div>
       </div>

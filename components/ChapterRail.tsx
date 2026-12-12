@@ -83,13 +83,16 @@ export function ChapterRail() {
     }
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      el.scrollIntoView({
+        behavior: "smooth",
+        block: id === "stack" ? "center" : "start",
+      });
     }
   };
 
-  // Bright surfaces: Experience in Dark Mode (Ghost White #FCFCFC), or Light Mode sections except Experience/Footer
+  // Bright surfaces: Experience in Dark Mode (Ghost White #FCFCFC), or Light Mode sections except Stack/Experience/Footer
   const onBrightSurface = isLight
-    ? activeId !== "footer" && activeId !== "experience"
+    ? activeId !== "footer" && activeId !== "experience" && activeId !== "stack"
     : activeId === "experience";
 
   return (

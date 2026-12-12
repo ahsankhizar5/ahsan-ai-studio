@@ -5,15 +5,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { SlideToDownloadCV } from "@/components/SlideToDownloadCV";
 
 type ThemeMode = "dark" | "light";
+type BrushMode = "scratch" | "erase";
 
-// Voyager timed organic liquid-cloud stamp pool: compact crisp cloud, holds open, then closes FIFO
-const STAMP_POOL_SIZE = 56;
-const STAMP_RADIUS = 78;
-const STAMP_SPACING_PX = 20;
-const STAMP_GROW_MS = 130;
-const STAMP_HOLD_MS = 2600;
-const STAMP_CLOSE_MS = 800;
-const STAMP_TOTAL_MS = STAMP_GROW_MS + STAMP_HOLD_MS + STAMP_CLOSE_MS;
+const BRUSH_DIAMETER_PX = 132;
+const STROKE_PAUSE_MS = 700;
+const MIN_STEP_PX = 5;
+const MAX_MASK_PATHS = 140;
+const MASK_GRID_W = 160;
+const MASK_GRID_H = 90;
 
 const LIVE_SYSTEMS = [
   {
@@ -50,16 +49,9 @@ const LIVE_SYSTEMS = [
   },
 ] as const;
 
-interface CloudStamp {
-  x: number;
-  y: number;
-  createdAt: number;
-  maxR: number;
-  active: boolean;
-}
-
 export function HeroSection() {
   const [theme, setTheme] = useState<ThemeMode>("dark");
+  const [brushMode, setBrushMode] = useState<BrushMode>("scratch");
 
   const isLight = theme === "light";
 
@@ -98,84 +90,131 @@ export function HeroSection() {
   const heroBgLayerRef = useRef<HTMLDivElement | null>(null);
   const heroCopyColumnRef = useRef<HTMLDivElement | null>(null);
   const cursorRingRef = useRef<HTMLDivElement | null>(null);
-  const circleRefs = useRef<(SVGCircleElement | null)[]>([]);
-  const leadCircleRef = useRef<SVGCircleElement | null>(null);
+  const maskGroupRef = useRef<SVGGElement | null>(null);
 
-  const stampsRef = useRef<CloudStamp[]>(
-    Array.from({ length: STAMP_POOL_SIZE }, () => ({
-      x: 0,
-      y: 0,
-      createdAt: -99999,
-      maxR: STAMP_RADIUS,
-      active: false,
-    }))
-  );
-  const writeCursorRef = useRef(0);
-  const lastStampPosRef = useRef<{ x: number; y: number } | null>(null);
-  const pointerRef = useRef({ tx: -9999, ty: -9999, cx: -9999, cy: -9999, active: false, leadR: 0 });
+  // Persistent offscreen shadow canvas used for instant O(1) hit-testing (revealed vs covered)
+  const hitCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const activePathRef = useRef<SVGPathElement | null>(null);
+  const activePathDataRef = useRef<string>("");
+  const activeModeRef = useRef<BrushMode>("scratch");
+  const lastMoveTimeRef = useRef<number>(0);
+  const lastPointRef = useRef<{ x: number; y: number } | null>(null);
+
+  const pointerRef = useRef({ tx: -9999, ty: -9999, cx: -9999, cy: -9999, active: false });
   const rafIdRef = useRef<number | null>(null);
 
-  const runLoop = useCallback(() => {
+  const ensureHitCanvas = useCallback(() => {
+    if (!hitCanvasRef.current && typeof document !== "undefined") {
+      const c = document.createElement("canvas");
+      c.width = MASK_GRID_W;
+      c.height = MASK_GRID_H;
+      const ctx = c.getContext("2d", { willReadFrequently: true });
+      if (ctx) {
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(0, 0, MASK_GRID_W, MASK_GRID_H);
+      }
+      hitCanvasRef.current = c;
+    }
+    return hitCanvasRef.current;
+  }, []);
+
+  const sampleRevealed = useCallback(
+    (x: number, y: number, rect: DOMRect): boolean => {
+      const c = ensureHitCanvas();
+      if (!c || rect.width <= 0 || rect.height <= 0) return false;
+      const ctx = c.getContext("2d", { willReadFrequently: true });
+      if (!ctx) return false;
+      const gx = Math.max(0, Math.min(MASK_GRID_W - 1, Math.round((x / rect.width) * MASK_GRID_W)));
+      const gy = Math.max(0, Math.min(MASK_GRID_H - 1, Math.round((y / rect.height) * MASK_GRID_H)));
+      const pixel = ctx.getImageData(gx, gy, 1, 1).data;
+      return pixel[0] >= 120;
+    },
+    [ensureHitCanvas]
+  );
+
+  const drawHitSegment = useCallback(
+    (
+      x0: number,
+      y0: number,
+      x1: number,
+      y1: number,
+      rect: DOMRect,
+      mode: BrushMode,
+      diameterPx = BRUSH_DIAMETER_PX
+    ) => {
+      const c = ensureHitCanvas();
+      if (!c || rect.width <= 0 || rect.height <= 0) return;
+      const ctx = c.getContext("2d", { willReadFrequently: true });
+      if (!ctx) return;
+
+      const sx = MASK_GRID_W / rect.width;
+      const sy = MASK_GRID_H / rect.height;
+      ctx.save();
+      ctx.strokeStyle = mode === "scratch" ? "#ffffff" : "#000000";
+      ctx.fillStyle = mode === "scratch" ? "#ffffff" : "#000000";
+      ctx.lineWidth = Math.max(2, diameterPx * ((sx + sy) * 0.5));
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(x0 * sx, y0 * sy);
+      ctx.lineTo(x1 * sx, y1 * sy);
+      ctx.stroke();
+      ctx.restore();
+    },
+    [ensureHitCanvas]
+  );
+
+  const beginStroke = useCallback(
+    (x: number, y: number, rect: DOMRect, forcedMode?: BrushMode) => {
+      const group = maskGroupRef.current;
+      if (!group) return;
+
+      const mode: BrushMode =
+        forcedMode ?? (sampleRevealed(x, y, rect) ? "erase" : "scratch");
+      activeModeRef.current = mode;
+      setBrushMode(mode);
+
+      // Trim oldest strokes if user paints hundreds of passes so SVG compositor stays 60fps
+      while (group.childNodes.length >= MAX_MASK_PATHS) {
+        group.removeChild(group.firstChild as ChildNode);
+      }
+
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      const d = `M ${x.toFixed(1)} ${y.toFixed(1)} L ${(x + 0.1).toFixed(1)} ${(y + 0.1).toFixed(1)}`;
+      path.setAttribute("d", d);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", mode === "scratch" ? "white" : "black");
+      path.setAttribute("stroke-width", String(BRUSH_DIAMETER_PX));
+      path.setAttribute("stroke-linecap", "round");
+      path.setAttribute("stroke-linejoin", "round");
+      group.appendChild(path);
+
+      activePathRef.current = path;
+      activePathDataRef.current = d;
+      lastPointRef.current = { x, y };
+      drawHitSegment(x, y, x + 0.1, y + 0.1, rect, mode);
+    },
+    [drawHitSegment, sampleRevealed]
+  );
+
+  const runCursorLoop = useCallback(() => {
     if (rafIdRef.current !== null) return;
 
-    const tick = (now: number) => {
+    const tick = () => {
       const ptr = pointerRef.current;
-      const stamps = stampsRef.current;
-      let anyAlive = false;
-
-      // 1. Smoothly move the Voyager ring cursor + lead liquid circle
-      if (ptr.active) {
-        anyAlive = true;
-        ptr.cx += (ptr.tx - ptr.cx) * 0.28;
-        ptr.cy += (ptr.ty - ptr.cy) * 0.28;
-        ptr.leadR += (STAMP_RADIUS * 0.92 - ptr.leadR) * 0.2;
-      } else if (ptr.leadR > 0.4) {
-        anyAlive = true;
-        ptr.leadR *= 0.86;
-      } else {
-        ptr.leadR = 0;
+      if (!ptr.active) {
+        rafIdRef.current = null;
+        return;
       }
+
+      ptr.cx += (ptr.tx - ptr.cx) * 0.3;
+      ptr.cy += (ptr.ty - ptr.cy) * 0.3;
 
       if (cursorRingRef.current) {
         cursorRingRef.current.style.transform = `translate3d(${ptr.cx.toFixed(1)}px, ${ptr.cy.toFixed(1)}px, 0px)`;
       }
-      if (leadCircleRef.current) {
-        leadCircleRef.current.setAttribute("cx", ptr.cx.toFixed(1));
-        leadCircleRef.current.setAttribute("cy", ptr.cy.toFixed(1));
-        leadCircleRef.current.setAttribute("r", ptr.leadR.toFixed(1));
-      }
 
-      // 2. Update timed Voyager liquid cloud stamps (grow -> hold open -> close smoothly FIFO)
-      for (let i = 0; i < STAMP_POOL_SIZE; i++) {
-        const s = stamps[i];
-        const el = circleRefs.current[i];
-        if (!s.active || !el) continue;
-
-        const age = Math.max(0, now - s.createdAt);
-        if (age >= STAMP_TOTAL_MS) {
-          s.active = false;
-          el.setAttribute("r", "0");
-          continue;
-        }
-
-        anyAlive = true;
-        let radius = s.maxR;
-        if (age < STAMP_GROW_MS) {
-          const p = Math.min(1, Math.max(0, age / STAMP_GROW_MS));
-          const eased = 1 - Math.pow(1 - p, 3);
-          radius = s.maxR * eased;
-        } else if (age > STAMP_GROW_MS + STAMP_HOLD_MS) {
-          const p = Math.min(1, Math.max(0, (age - STAMP_GROW_MS - STAMP_HOLD_MS) / STAMP_CLOSE_MS));
-          const eased = 1 - p * p;
-          radius = s.maxR * eased;
-        }
-
-        el.setAttribute("cx", s.x.toFixed(1));
-        el.setAttribute("cy", s.y.toFixed(1));
-        el.setAttribute("r", Math.max(0, radius).toFixed(1));
-      }
-
-      if (anyAlive) {
+      if (Math.hypot(ptr.tx - ptr.cx, ptr.ty - ptr.cy) > 0.25) {
         rafIdRef.current = requestAnimationFrame(tick);
       } else {
         rafIdRef.current = null;
@@ -194,7 +233,7 @@ export function HeroSection() {
     };
   }, []);
 
-  // Smooth GPU scroll-out depth choreography bridging Hero into StorySection
+  // Smooth GPU scroll-out depth choreography bridging Hero into Selected Systems
   useEffect(() => {
     const prefersReducedMotion =
       typeof window !== "undefined" &&
@@ -225,20 +264,6 @@ export function HeroSection() {
     };
   }, []);
 
-  const pushStamp = useCallback((x: number, y: number, now: number) => {
-    const idx = writeCursorRef.current % STAMP_POOL_SIZE;
-    writeCursorRef.current += 1;
-    // Slight organic variation in radius so merged cloud silhouette feels natural like Voyager GIF
-    const variance = ((idx * 13) % 16) - 8;
-    stampsRef.current[idx] = {
-      x,
-      y,
-      createdAt: now,
-      maxR: STAMP_RADIUS + variance,
-      active: true,
-    };
-  }, []);
-
   const handleMouseMove = useCallback(
     (event: React.MouseEvent<HTMLElement>) => {
       const section = heroRef.current;
@@ -248,11 +273,11 @@ export function HeroSection() {
       const targetEl = event.target as HTMLElement | null;
       if (targetEl?.closest("header, #live-systems, aside, a, button, [data-cv-slider]")) {
         pointerRef.current.active = false;
-        lastStampPosRef.current = null;
+        activePathRef.current = null;
+        lastPointRef.current = null;
         if (cursorRingRef.current) {
           cursorRingRef.current.style.opacity = "0";
         }
-        runLoop();
         return;
       }
 
@@ -272,40 +297,57 @@ export function HeroSection() {
       if (cursorRingRef.current) {
         cursorRingRef.current.style.opacity = "1";
       }
+      runCursorLoop();
 
-      const prev = lastStampPosRef.current;
-      if (!prev) {
-        pushStamp(x, y, now);
-        lastStampPosRef.current = { x, y };
-      } else {
-        const dx = x - prev.x;
-        const dy = y - prev.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist >= STAMP_SPACING_PX) {
-          const steps = Math.min(8, Math.floor(dist / STAMP_SPACING_PX));
-          for (let s = 1; s <= steps; s++) {
-            const t = s / steps;
-            pushStamp(prev.x + dx * t, prev.y + dy * t, now);
-          }
-          lastStampPosRef.current = { x, y };
-        }
+      // Start a fresh stroke after pausing (so pausing over revealed canvas switches cursor cleanly into eraser mode, and pausing over dark canvas switches back to scratch!)
+      const paused = now - lastMoveTimeRef.current >= STROKE_PAUSE_MS;
+      lastMoveTimeRef.current = now;
+
+      if (!activePathRef.current || !lastPointRef.current || paused) {
+        beginStroke(x, y, rect);
+        return;
       }
 
-      runLoop();
+      const prev = lastPointRef.current;
+      if (Math.hypot(x - prev.x, y - prev.y) < MIN_STEP_PX) return;
+
+      const nextD = `${activePathDataRef.current} L ${x.toFixed(1)} ${y.toFixed(1)}`;
+      activePathDataRef.current = nextD;
+      activePathRef.current.setAttribute("d", nextD);
+      drawHitSegment(prev.x, prev.y, x, y, rect, activeModeRef.current);
+      lastPointRef.current = { x, y };
     },
-    [pushStamp, runLoop]
+    [beginStroke, drawHitSegment, runCursorLoop]
+  );
+
+  // Clicking on the open hero canvas instantaneously flips Scratch <-> Erase right where you are
+  const handleHeroClick = useCallback(
+    (event: React.MouseEvent<HTMLElement>) => {
+      const section = heroRef.current;
+      if (!section) return;
+      const targetEl = event.target as HTMLElement | null;
+      if (targetEl?.closest("header, #live-systems, aside, a, button, [data-cv-slider]")) return;
+
+      const rect = section.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      const nextMode: BrushMode = activeModeRef.current === "scratch" ? "erase" : "scratch";
+      lastMoveTimeRef.current = performance.now();
+      beginStroke(x, y, rect, nextMode);
+    },
+    [beginStroke]
   );
 
   const handleMouseLeave = useCallback(() => {
     pointerRef.current.active = false;
-    lastStampPosRef.current = null;
+    activePathRef.current = null;
+    lastPointRef.current = null;
     if (cursorRingRef.current) {
       cursorRingRef.current.style.opacity = "0";
     }
-    runLoop();
-  }, [runLoop]);
+  }, []);
 
-  // Mobile-native non-blocking tap bloom: tapping open hero canvas reveals the liquid cloud for 2.6s without hijacking scroll
+  // Mobile-native non-blocking tap toggle: tapping unrevealed space scratches open persistently; tapping revealed space erases it back!
   const handleTouchStart = useCallback(
     (event: React.TouchEvent<HTMLElement>) => {
       const section = heroRef.current;
@@ -317,14 +359,19 @@ export function HeroSection() {
       const rect = section.getBoundingClientRect();
       const x = touch.clientX - rect.left;
       const y = touch.clientY - rect.top;
-      const now = performance.now();
-
-      pushStamp(x, y, now);
-      pushStamp(x + 26, y - 16, now + 35);
-      pushStamp(x - 24, y + 18, now + 70);
-      runLoop();
+      beginStroke(x, y, rect);
+      // Add subtle organic bloom offset so a single mobile tap reveals a crisp cloud shape
+      if (activePathRef.current) {
+        const d = `${activePathDataRef.current} L ${(x + 26).toFixed(1)} ${(y - 14).toFixed(1)} L ${(x - 20).toFixed(1)} ${(y + 18).toFixed(1)}`;
+        activePathDataRef.current = d;
+        activePathRef.current.setAttribute("d", d);
+        drawHitSegment(x, y, x + 26, y - 14, rect, activeModeRef.current);
+        drawHitSegment(x + 26, y - 14, x - 20, y + 18, rect, activeModeRef.current);
+      }
+      activePathRef.current = null;
+      lastPointRef.current = null;
     },
-    [pushStamp, runLoop]
+    [beginStroke, drawHitSegment]
   );
 
   const baseImageSrc = isLight ? "/images/BG_IMAGE_2.jpg" : "/images/BG_IMAGE_1.jpg";
@@ -335,6 +382,7 @@ export function HeroSection() {
       ref={heroRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
+      onClick={handleHeroClick}
       onTouchStart={handleTouchStart}
       className={`relative isolate min-h-[calc(100svh-1.25rem)] sm:min-h-[calc(100svh-1.75rem)] lg:min-h-[calc(100svh-2rem)] w-full rounded-[22px] sm:rounded-[30px] overflow-hidden flex flex-col justify-between transition-colors duration-300 ring-1 ${
         isLight
@@ -342,7 +390,7 @@ export function HeroSection() {
           : "bg-[#054960] text-[#FCFCFC] ring-[#FCFCFC]/14"
       }`}
     >
-      {/* Hidden SVG defining the crisp Voyager organic liquid-cloud mask (Zero blur haze, zero random ambient dots) */}
+      {/* Persistent SVG Scratch & Erase Liquid-Goo Mask (Never Auto-Disappears) */}
       <svg
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 w-full h-full"
@@ -357,31 +405,18 @@ export function HeroSection() {
             width="100%"
             height="100%"
           >
-            <feGaussianBlur in="SourceGraphic" stdDeviation="13" result="blur" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur" />
             <feColorMatrix
               in="blur"
               mode="matrix"
-              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 34 -13"
+              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 32 -12"
               result="crispGoo"
             />
           </filter>
 
           <mask id="hero-voyager-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
             <rect width="100%" height="100%" fill="black" />
-            <g filter="url(#hero-voyager-goo)" fill="white">
-              <circle ref={leadCircleRef} cx="0" cy="0" r="0" />
-              {Array.from({ length: STAMP_POOL_SIZE }).map((_, idx) => (
-                <circle
-                  key={idx}
-                  ref={(el) => {
-                    circleRefs.current[idx] = el;
-                  }}
-                  cx="0"
-                  cy="0"
-                  r="0"
-                />
-              ))}
-            </g>
+            <g ref={maskGroupRef} filter="url(#hero-voyager-goo)" />
           </mask>
         </defs>
       </svg>
@@ -396,7 +431,6 @@ export function HeroSection() {
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={baseImageSrc} alt="" draggable={false} className="hero-bg-img" />
-        {/* Freezing Blue / Ghost White optical glaze matching the split/ reference atmosphere */}
         <div
           className="absolute inset-0"
           style={{
@@ -405,7 +439,6 @@ export function HeroSection() {
               : "linear-gradient(108deg, rgba(5,73,96,0.74) 0%, rgba(5,73,96,0.42) 48%, rgba(16,24,28,0.12) 78%)",
           }}
         />
-        {/* Subtle mobile/tablet bottom-left legibility veil so copy stays razor sharp over the eye */}
         <div
           className="lg:hidden absolute inset-0"
           style={{
@@ -431,8 +464,7 @@ export function HeroSection() {
       </div>
 
       {/* =================================================================== */}
-      {/* WORLD B: VOYAGER LIQUID-CLOUD REVEAL LAYER (Background + Hidden Copy) */}
-      {/* Slices cleanly over World A inside the crisp timed liquid ink cloud! */}
+      {/* WORLD B: PERSISTENT SCRATCH / ERASE REVEAL LAYER                    */}
       {/* =================================================================== */}
       <div
         aria-hidden="true"
@@ -440,11 +472,9 @@ export function HeroSection() {
           isLight ? "bg-[#054960] text-[#FCFCFC]" : "bg-[#FCFCFC] text-[#3E4044]"
         }`}
       >
-        {/* Inverted Full-Bleed Eye Background inside the liquid cloud */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={revealImageSrc} alt="" draggable={false} className="hero-bg-img" />
 
-        {/* Inverted Watermark inside the liquid cloud */}
         <div className="hero-watermark-layer absolute inset-0 flex items-center justify-center overflow-hidden">
           <span
             className={`${
@@ -455,7 +485,6 @@ export function HeroSection() {
           </span>
         </div>
 
-        {/* Hidden Voyager Story Revealed Cleanly Under the Scratched Liquid Cloud */}
         <div className="relative z-10 flex-1 flex items-center w-full px-6 sm:px-10 lg:px-14 pb-24">
           <div className="w-full max-w-[1380px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-center">
             <div className="lg:col-span-6 lg:col-start-2 flex flex-col items-start">
@@ -489,23 +518,35 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Crisp Voyager Ring + Inner Dot Cursor (Matches Reference GIF) */}
+      {/* Dual-Mode Scratch & Erase Ring Cursor */}
       <div
         ref={cursorRingRef}
         aria-hidden="true"
-        className={`hero-voyager-cursor hidden md:flex z-[25] border ${
-          isLight ? "border-[#F5F0E8]/85" : "border-[#0A0A0C]/80"
+        className={`hero-voyager-cursor hidden md:flex z-[25] border transition-[border-style,border-color] duration-150 ${
+          brushMode === "erase"
+            ? isLight
+              ? "border-dashed border-[#7DD3FC]"
+              : "border-dashed border-[#054960]"
+            : isLight
+            ? "border-[#F5F0E8]/90"
+            : "border-[#0A0A0C]/85"
         }`}
         style={{ opacity: 0 }}
       >
         <span
-          className={`hero-voyager-cursor-dot ${
-            isLight ? "bg-[#F5F0E8]" : "bg-[#0A0A0C]"
+          className={`hero-voyager-cursor-dot transition-transform duration-150 ${
+            brushMode === "erase"
+              ? isLight
+                ? "bg-transparent border border-[#7DD3FC] scale-125"
+                : "bg-transparent border border-[#054960] scale-125"
+              : isLight
+              ? "bg-[#F5F0E8]"
+              : "bg-[#0A0A0C]"
           }`}
         />
       </div>
 
-      {/* Top Navigation: Left 2-line menu, Center brand label, Right Light/Dark toggle + OPEN TO ROLES */}
+      {/* Top Navigation */}
       <header className="relative z-40 w-full px-4 sm:px-10 lg:px-14 pt-5 sm:pt-8 lg:pt-9 pb-3 sm:pb-4 flex items-center justify-between gap-2 lg:grid lg:grid-cols-3">
         <div className="shrink-0 lg:justify-self-start">
           <button
@@ -590,7 +631,7 @@ export function HeroSection() {
         </div>
       </header>
 
-      {/* Mid-Left Vertical Progress Indicator Rail (Desktop lg+ so it never crowds tablet copy) */}
+      {/* Mid-Left Vertical Progress Indicator Rail */}
       <div
         aria-hidden="true"
         className="hidden lg:flex flex-col items-center gap-2.5 absolute left-6 sm:left-10 lg:left-14 top-1/2 -translate-y-1/2 z-20"
@@ -670,7 +711,7 @@ export function HeroSection() {
         </a>
       </aside>
 
-      {/* Main Middle Composition (World A: Sits at z-10 cleanly beneath World B's liquid reveal cloud!) */}
+      {/* Main Middle Composition */}
       <div
         ref={heroCopyColumnRef}
         className="relative z-10 flex-1 flex items-center w-full px-6 sm:px-10 lg:px-14 py-8 md:py-0 will-change-transform"
@@ -734,7 +775,7 @@ export function HeroSection() {
             </a>
           </div>
 
-          {/* 4 Live Systems: Tight Congested Row of Compact Vertical Portrait Cards */}
+          {/* 4 Live Systems Strip */}
           <div
             id="live-systems"
             className="lg:col-span-6 lg:col-start-2 max-w-[460px] w-full flex flex-col gap-2"
@@ -796,9 +837,7 @@ export function HeroSection() {
                       >
                         <span
                           className="hero-dot"
-                          style={{
-                            backgroundColor: accent,
-                          }}
+                          style={{ backgroundColor: accent }}
                           aria-hidden="true"
                         />
                         <span className="truncate">{sys.name}</span>
@@ -816,7 +855,7 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right-Side Interactive Slide-to-Download CV Bar (Bright Electric Glacier Cyan) */}
+          {/* Right-Side Interactive Slide-to-Download CV Bar (Crisp White & Cyan) */}
           <div className="lg:col-span-5 lg:col-start-8 flex items-end justify-start lg:justify-end pt-2 lg:pt-0 lg:pb-1 lg:pr-4">
             <SlideToDownloadCV isLight={isLight} />
           </div>

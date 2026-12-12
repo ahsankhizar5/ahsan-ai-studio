@@ -37,7 +37,6 @@ export function SlideToDownloadCV({ isLight }: SlideToDownloadCVProps) {
   const measureMaxTravel = useCallback(() => {
     const track = trackRef.current;
     if (!track) return 194;
-    // Track padding 6px each side + 42px knob = 54px reserved
     const maxT = Math.max(120, track.clientWidth - 54);
     maxTravelRef.current = maxT;
     return maxT;
@@ -84,7 +83,6 @@ export function SlideToDownloadCV({ isLight }: SlideToDownloadCVProps) {
       }
 
       const maxT = maxTravelRef.current;
-      // Single click/tap fallback OR drag past 65% completes the slide & downloads CV
       if (!movedRef.current || offsetPx >= maxT * 0.65) {
         setOffsetPx(maxT);
         triggerDownload();
@@ -116,13 +114,13 @@ export function SlideToDownloadCV({ isLight }: SlideToDownloadCVProps) {
           triggerDownload();
         }
       }}
-      className={`group relative select-none touch-none cursor-grab active:cursor-grabbing w-[248px] sm:w-[264px] h-[54px] rounded-full p-[6px] flex items-center overflow-hidden border backdrop-blur-xl transition-shadow duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 ${
+      className={`group relative select-none touch-none cursor-grab active:cursor-grabbing w-[248px] sm:w-[264px] h-[54px] rounded-full p-[6px] flex items-center overflow-hidden border transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 ${
         isLight
-          ? "bg-[#FCFCFC]/92 border-[#0284C7]/45 shadow-[0_14px_34px_rgba(2,132,199,0.22)] hover:shadow-[0_16px_40px_rgba(56,189,248,0.34)] focus-visible:outline-[#054960]"
-          : "bg-[#041F2D]/82 border-[#38BDF8]/60 shadow-[0_14px_38px_rgba(56,189,248,0.28)] hover:border-[#7DD3FC] hover:shadow-[0_16px_44px_rgba(56,189,248,0.42)] focus-visible:outline-[#38BDF8]"
+          ? "bg-[#054960] border-[#054960] shadow-[0_14px_34px_rgba(5,73,96,0.28)] hover:shadow-[0_16px_40px_rgba(5,73,96,0.38)] focus-visible:outline-[#054960]"
+          : "bg-[#FCFCFC] border-[#FCFCFC] shadow-[0_14px_38px_rgba(252,252,252,0.22)] hover:shadow-[0_16px_44px_rgba(56,189,248,0.38)] focus-visible:outline-[#38BDF8]"
       }`}
     >
-      {/* Dynamic Bright Glacier-Cyan Trail Fill Behind Knob */}
+      {/* Clean Cyan / Ice Progressive Trail Fill Behind Knob */}
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-y-0 left-0 rounded-full ${
@@ -130,27 +128,22 @@ export function SlideToDownloadCV({ isLight }: SlideToDownloadCVProps) {
         }`}
         style={{
           width: `${Math.round(48 + offsetPx)}px`,
-          background:
-            "linear-gradient(90deg, rgba(56, 189, 248, 0.28) 0%, rgba(34, 211, 238, 0.52) 100%)",
+          background: isLight
+            ? "linear-gradient(90deg, rgba(56, 189, 248, 0.35) 0%, rgba(125, 211, 252, 0.55) 100%)"
+            : "linear-gradient(90deg, rgba(56, 189, 248, 0.20) 0%, rgba(6, 182, 212, 0.34) 100%)",
         }}
       />
 
-      {/* Center / Right Track Label */}
+      {/* Crisp High-Contrast Track Label */}
       <div
-        className="pointer-events-none relative z-10 w-full pl-[48px] pr-4 flex items-center justify-between"
+        className="pointer-events-none relative z-10 w-full pl-[50px] pr-4 flex items-center justify-between"
         style={{
           opacity: downloaded ? 1 : Math.max(0.18, 1 - progress * 1.15),
         }}
       >
         <span
-          className={`font-mono text-[9.5px] sm:text-[10px] font-bold tracking-[0.16em] uppercase whitespace-nowrap ${
-            downloaded
-              ? isLight
-                ? "text-[#054960]"
-                : "text-[#E0F7FF]"
-              : isLight
-              ? "text-[#054960]"
-              : "text-[#E0F7FF]"
+          className={`font-mono text-[9.5px] sm:text-[10px] font-extrabold tracking-[0.16em] uppercase whitespace-nowrap ${
+            isLight ? "text-[#FCFCFC]" : "text-[#054960]"
           }`}
         >
           {downloaded ? "CV DOWNLOADED" : "SLIDE FOR CV"}
@@ -159,8 +152,8 @@ export function SlideToDownloadCV({ isLight }: SlideToDownloadCVProps) {
         {!downloaded && (
           <span
             aria-hidden="true"
-            className={`font-mono text-[11px] font-bold tracking-[-0.08em] ${
-              isLight ? "text-[#0284C7]" : "text-[#38BDF8]"
+            className={`font-mono text-[11px] font-extrabold tracking-[-0.08em] ${
+              isLight ? "text-[#7DD3FC]" : "text-[#0284C7]"
             }`}
           >
             &rsaquo;&rsaquo;&rsaquo;
@@ -168,17 +161,19 @@ export function SlideToDownloadCV({ isLight }: SlideToDownloadCVProps) {
         )}
       </div>
 
-      {/* Bright Electric Glacier Cyan Draggable Circular Handle */}
+      {/* Crisp Cyan-to-Freezing-Blue Knob (Ghost White Knob in Light Mode) */}
       <div
         aria-hidden="true"
-        className={`absolute left-[6px] top-[6px] z-20 w-[42px] h-[42px] rounded-full flex items-center justify-center text-[#031B26] shadow-[0_0_22px_rgba(56,189,248,0.72)] ${
+        className={`absolute left-[6px] top-[6px] z-20 w-[42px] h-[42px] rounded-full flex items-center justify-center shadow-[0_6px_18px_rgba(2,132,199,0.38)] ${
           dragging ? "" : "transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-        }`}
+        } ${isLight ? "text-[#054960]" : "text-[#FCFCFC]"}`}
         style={{
           transform: `translate3d(${offsetPx.toFixed(1)}px, 0px, 0px)`,
           background: downloaded
-            ? "linear-gradient(135deg, #34D399 0%, #10B981 100%)"
-            : "linear-gradient(135deg, #7DD3FC 0%, #38BDF8 45%, #06B6D4 100%)",
+            ? "linear-gradient(135deg, #10B981 0%, #059669 100%)"
+            : isLight
+            ? "linear-gradient(135deg, #FCFCFC 0%, #E0F7FF 100%)"
+            : "linear-gradient(135deg, #06B6D4 0%, #0284C7 55%, #054960 100%)",
         }}
       >
         {downloaded ? (
@@ -201,7 +196,7 @@ export function SlideToDownloadCV({ isLight }: SlideToDownloadCVProps) {
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2.5"
+            strokeWidth="2.4"
             strokeLinecap="round"
             strokeLinejoin="round"
             className="transition-transform duration-200 group-hover:translate-x-0.5"
