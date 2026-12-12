@@ -20,7 +20,7 @@ interface ProofAnchor {
 const PROOF_ANCHORS: ProofAnchor[] = [
   {
     id: "eer",
-    positionClass: "top-[9%] left-[4%] sm:top-[15%] sm:left-[5.5%] lg:left-[6.5%] max-w-[43vw] sm:max-w-none",
+    positionClass: "top-[16%] left-[4%] sm:top-[19%] sm:left-[5.5%] lg:left-[6.5%] max-w-[43vw] sm:max-w-none",
     baseRotate: -1.6,
     cursorFactor: 18,
     exitStart: 0.04,
@@ -31,7 +31,7 @@ const PROOF_ANCHORS: ProofAnchor[] = [
   },
   {
     id: "tests",
-    positionClass: "top-[9%] right-[4%] sm:top-[15%] sm:right-[5.5%] lg:right-[6.5%] max-w-[43vw] sm:max-w-none",
+    positionClass: "top-[16%] right-[4%] sm:top-[19%] sm:right-[5.5%] lg:right-[6.5%] max-w-[43vw] sm:max-w-none",
     baseRotate: 1.6,
     cursorFactor: 18,
     exitStart: 0.06,
@@ -88,6 +88,7 @@ export function StorySection() {
   const actTwoScrimRef = useRef<HTMLDivElement | null>(null);
   const actTwoCopyRef = useRef<HTMLDivElement | null>(null);
   const exitVeilRef = useRef<HTMLDivElement | null>(null);
+  const headingRef = useRef<HTMLDivElement | null>(null);
   const hintRef = useRef<HTMLDivElement | null>(null);
   const pieceRefs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -180,6 +181,12 @@ export function StorySection() {
 
       if (hintRef.current) {
         hintRef.current.style.opacity = `${clamp01(1 - p * 5).toFixed(3)}`;
+      }
+
+      if (headingRef.current) {
+        const hExit = easeOutCubic(clamp01((p - 0.04) / 0.34));
+        headingRef.current.style.opacity = `${clamp01(1 - hExit * 1.15).toFixed(3)}`;
+        headingRef.current.style.transform = `translate3d(-50%, ${(-hExit * 38).toFixed(1)}px, 0px)`;
       }
 
       // Act 2: Full-screen monumental manifesto payoff (crisp entrance p = 0.46..0.62, solid hold through 0.90, clean exit 0.90..1.0)
@@ -396,8 +403,22 @@ export function StorySection() {
         />
 
         {/* ================================================================= */}
-        {/* ACT 1: FOUR CLEAN ENGINEERING WORKFLOW STAGES AROUND THE PORTAL   */}
+        {/* ACT 1: SECTION HEADING + FOUR CLEAN WORKFLOW STAGES AROUND PORTAL */}
         {/* ================================================================= */}
+        <div
+          ref={headingRef}
+          className="pointer-events-none select-none absolute top-4 sm:top-6 left-1/2 z-30 text-center w-full px-6 will-change-transform"
+          style={{ transform: "translate3d(-50%, 0px, 0px)" }}
+        >
+          <h2
+            className={`uppercase leading-[0.9] tracking-[0.02em] text-[clamp(1.45rem,3.4vw,2.65rem)] ${
+              isLight ? "text-[#1A1D21]" : "text-[#FCFCFC]"
+            }`}
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            ENGINEERING WORKFLOW
+          </h2>
+        </div>
 
         {/* 1. Top-Left: Stage 01 — Scope & Contracts */}
         <div
