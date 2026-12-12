@@ -703,6 +703,39 @@ export function HeroSection() {
             >
               Production Python and AI systems with human review gates.
             </p>
+
+            {/* Direct Recruiter CV Download Button */}
+            <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href="/Ahsan-Khizar-CV.pdf"
+                download="Ahsan-Khizar-CV.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border font-mono text-[9.5px] sm:text-[10px] font-bold tracking-[0.18em] uppercase transition-all duration-200 focus-visible:outline-1 focus-visible:outline-offset-4 ${
+                  isLight
+                    ? "border-[#054960] bg-[#054960] text-[#FCFCFC] hover:bg-[#1C1E22] hover:border-[#1C1E22] focus-visible:outline-[#054960]"
+                    : "border-[#FCFCFC]/35 bg-[#FCFCFC]/12 backdrop-blur-md text-[#FCFCFC] hover:bg-[#FCFCFC] hover:text-[#054960] hover:border-[#FCFCFC] focus-visible:outline-[#FCFCFC]"
+                }`}
+              >
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-y-0.5"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" x2="12" y1="15" y2="3" />
+                </svg>
+                <span>DOWNLOAD CV</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
