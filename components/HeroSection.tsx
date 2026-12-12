@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { SlideToDownloadCV } from "@/components/SlideToDownloadCV";
 
 type ThemeMode = "dark" | "light";
 
@@ -243,9 +244,9 @@ export function HeroSection() {
       const section = heroRef.current;
       if (!section) return;
 
-      // Guard interactive zones (nav header, 4 project cards, social links, buttons)
+      // Guard interactive zones (nav header, 4 project cards, social links, buttons, CV slider)
       const targetEl = event.target as HTMLElement | null;
-      if (targetEl?.closest("header, #live-systems, aside, a, button")) {
+      if (targetEl?.closest("header, #live-systems, aside, a, button, [data-cv-slider]")) {
         pointerRef.current.active = false;
         lastStampPosRef.current = null;
         if (cursorRingRef.current) {
@@ -310,7 +311,7 @@ export function HeroSection() {
       const section = heroRef.current;
       if (!section || event.touches.length === 0) return;
       const targetEl = event.target as HTMLElement | null;
-      if (targetEl?.closest("header, #live-systems, aside, a, button")) return;
+      if (targetEl?.closest("header, #live-systems, aside, a, button, [data-cv-slider]")) return;
 
       const touch = event.touches[0];
       const rect = section.getBoundingClientRect();
@@ -815,71 +816,9 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right-Side Circular Editorial Resume Stamp (Distinct Warm Amber-Gold Accent) */}
-          <div className="lg:col-span-4 lg:col-start-9 flex items-end justify-end pt-2 lg:pt-0 lg:pb-1 lg:pr-6">
-            <a
-              href="/Ahsan-Khizar-CV.pdf"
-              download="Ahsan-Khizar-CV.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Download Ahsan Khizar CV PDF"
-              className={`group relative inline-flex items-center justify-center w-[86px] h-[86px] sm:w-[98px] sm:h-[98px] lg:w-[108px] lg:h-[108px] rounded-full transition-all duration-300 ease-out hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 ${
-                isLight
-                  ? "bg-[#F59E0B] text-[#0B1720] shadow-[0_14px_34px_rgba(245,158,11,0.38)] hover:bg-[#D97706] hover:text-[#FCFCFC] focus-visible:outline-[#054960]"
-                  : "bg-[#FBBF24] text-[#091319] shadow-[0_14px_40px_rgba(251,191,36,0.34)] hover:bg-[#FDE68A] focus-visible:outline-[#FDE68A]"
-              }`}
-            >
-              {/* Rotating Circular Editorial Ring Text */}
-              <svg
-                viewBox="0 0 100 100"
-                aria-hidden="true"
-                className="absolute inset-0 w-full h-full p-1 animate-[spin_18s_linear_infinite]"
-              >
-                <defs>
-                  <path
-                    id="hero-cv-circle-path"
-                    d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
-                  />
-                </defs>
-                <text
-                  fill="currentColor"
-                  fontSize="8.4"
-                  fontWeight="800"
-                  letterSpacing="2.8"
-                  className="font-mono uppercase"
-                >
-                  <textPath href="#hero-cv-circle-path" startOffset="0%">
-                    DOWNLOAD CV &bull; RESUME PDF &bull; 2026 &bull;
-                  </textPath>
-                </text>
-              </svg>
-
-              {/* Center Core Badge with Crisp Download Arrow */}
-              <span
-                className={`relative z-10 flex flex-col items-center justify-center w-[42px] h-[42px] sm:w-[46px] sm:h-[46px] rounded-full border transition-colors duration-200 ${
-                  isLight
-                    ? "border-[#0B1720]/20 bg-[#0B1720]/10 group-hover:border-[#FCFCFC]/35 group-hover:bg-[#0B1720]/20"
-                    : "border-[#091319]/18 bg-[#091319]/10 group-hover:bg-[#091319]/16"
-                }`}
-              >
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  className="transition-transform duration-200 group-hover:translate-y-0.5"
-                >
-                  <path d="M12 4v11" />
-                  <polyline points="7 11 12 16 17 11" />
-                  <path d="M5 20h14" />
-                </svg>
-              </span>
-            </a>
+          {/* Right-Side Interactive Slide-to-Download CV Bar (Bright Electric Glacier Cyan) */}
+          <div className="lg:col-span-5 lg:col-start-8 flex items-end justify-start lg:justify-end pt-2 lg:pt-0 lg:pb-1 lg:pr-4">
+            <SlideToDownloadCV isLight={isLight} />
           </div>
         </div>
       </footer>

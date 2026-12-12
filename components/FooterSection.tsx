@@ -6,27 +6,27 @@ type InquiryIntent = "role" | "build";
 
 const EMAIL_ADDRESS = "contact.ahsankhizar@gmail.com";
 
-const SYSTEM_LINKS = [
-  { label: "VeriVox", href: "https://verivox-ai.vercel.app" },
-  { label: "DocuSync", href: "https://docusynctech.vercel.app" },
-  { label: "Karobar Saathi", href: "https://ahsankhizar5.github.io/karobar-saathi" },
-  { label: "PIGEON", href: "https://ahsankhizar5.github.io/PIGEON_Reproduction/" },
-  { label: "Gemini VibeStream", href: "https://gemini-vibestream.vercel.app" },
+const MENU_LINKS = [
+  { label: "Home", targetId: "top" },
+  { label: "Selected Systems", targetId: "discovery" },
+  { label: "Industrial Experience", targetId: "experience" },
+  { label: "Engineering Workflow", targetId: "workflow" },
+  { label: "Education & Honors", targetId: "recognition" },
 ] as const;
 
 const SOCIAL_LINKS = [
+  { label: "X", href: "https://x.com/ahsanbuildsai" },
+  { label: "Instagram", href: "https://www.instagram.com/ahsanbuilds.ai/" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/ahsankhizar/" },
   { label: "GitHub", href: "https://github.com/ahsankhizar5" },
-  { label: "X / Twitter", href: "https://x.com/ahsanbuildsai" },
-  { label: "Instagram", href: "https://www.instagram.com/ahsanbuilds.ai/" },
   { label: "TikTok", href: "https://www.tiktok.com/@ahsanbuildsai" },
   { label: "Facebook", href: "https://www.facebook.com/ahsanbuildsai" },
 ] as const;
 
 const RESOURCE_LINKS = [
+  { label: "VeriVox Live", href: "https://verivox-ai.vercel.app", download: false },
+  { label: "DocuSync Live", href: "https://docusynctech.vercel.app", download: false },
   { label: "Resume (PDF)", href: "/Ahsan-Khizar-CV.pdf", download: true },
-  { label: "Hugging Face", href: "https://huggingface.co/ahsankhizar", download: false },
-  { label: "Kaggle", href: "https://www.kaggle.com/ahsankhizar1", download: false },
 ] as const;
 
 export function FooterSection() {
@@ -79,14 +79,14 @@ export function FooterSection() {
       const p = Math.max(0, Math.min(1, (vh - rect.top) / Math.max(1, rect.height * 0.92)));
 
       if (horizonBgRef.current) {
-        const shift = (1 - p) * 28;
-        horizonBgRef.current.style.transform = `translate3d(0px, ${shift.toFixed(1)}px, 0px) scale(${(1.06 - p * 0.04).toFixed(4)})`;
+        const shift = (1 - p) * 24;
+        horizonBgRef.current.style.transform = `translate3d(0px, ${shift.toFixed(1)}px, 0px) scale(${(1.05 - p * 0.03).toFixed(4)})`;
       }
 
       if (wordmarkRef.current) {
-        const rise = (1 - p) * 42;
+        const rise = (1 - p) * 38;
         wordmarkRef.current.style.transform = `translate3d(0px, ${rise.toFixed(1)}px, 0px)`;
-        wordmarkRef.current.style.opacity = `${(0.5 + p * 0.5).toFixed(3)}`;
+        wordmarkRef.current.style.opacity = `${(0.55 + p * 0.45).toFixed(3)}`;
       }
     };
 
@@ -128,8 +128,12 @@ export function FooterSection() {
     window.setTimeout(() => setSubmitted(false), 4500);
   };
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  const scrollToTarget = (targetId: string) => {
+    if (targetId === "top") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const focusContactForm = () => {
@@ -145,35 +149,35 @@ export function FooterSection() {
       className="relative w-full overflow-hidden text-[#FCFCFC]"
     >
       {/* =================================================================== */}
-      {/* UPPER CTA BAND: Luminous Freezing Blue + Pure Ghost White Form Card */}
+      {/* UPPER CTA BAND: Luminous Freezing Blue + Electric Cyan + Ghost Card */}
       {/* =================================================================== */}
       <div
         className="relative w-full overflow-hidden"
         style={{
           background:
-            "linear-gradient(155deg, #065E7B 0%, #054960 48%, #0A2A3A 100%)",
+            "linear-gradient(155deg, #066280 0%, #054960 46%, #092838 100%)",
         }}
       >
-        {/* Top-Right Vibrant Glacier Cyan Light Bloom */}
+        {/* Top-Right Bright Glacier Cyan Light Bloom */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-28 -right-24 w-[520px] h-[520px] rounded-full blur-3xl opacity-65"
+          className="pointer-events-none absolute -top-28 -right-24 w-[540px] h-[540px] rounded-full blur-3xl opacity-75"
           style={{
             background:
-              "radial-gradient(circle, rgba(56, 189, 248, 0.38) 0%, rgba(251, 191, 36, 0.14) 52%, rgba(5, 73, 96, 0) 76%)",
+              "radial-gradient(circle, rgba(56, 189, 248, 0.45) 0%, rgba(34, 211, 238, 0.20) 48%, rgba(5, 73, 96, 0) 76%)",
           }}
         />
 
-        <div className="relative z-10 w-full max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14 pt-14 sm:pt-20 pb-14 sm:pb-20">
+        <div className="relative z-10 w-full max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14 pt-14 sm:pt-20 pb-14 sm:pb-16">
           <div
             className={`grid grid-cols-1 lg:grid-cols-12 gap-12 items-center transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
             }`}
           >
-            {/* Left Column: Crisp Warm-Gold Availability Pill + Spacious Headline */}
+            {/* Left Column: Crisp Bright Glacier Ice Pill + Spacious Headline */}
             <div className="lg:col-span-6 flex flex-col items-start gap-7">
-              <span className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#FEF3C7] text-[#09202D] shadow-[0_8px_24px_rgba(251,191,36,0.28)] font-mono text-[9.5px] font-bold tracking-[0.16em] uppercase">
-                <span className="inline-block w-2 h-2 rounded-full bg-[#059669] shadow-[0_0_8px_#059669]" />
+              <span className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#E0F7FF] text-[#053447] shadow-[0_8px_28px_rgba(56,189,248,0.34)] font-mono text-[9.5px] font-bold tracking-[0.16em] uppercase">
+                <span className="inline-block w-2 h-2 rounded-full bg-[#00B8D9] shadow-[0_0_8px_#00B8D9]" />
                 OPEN TO WORK &middot; ISLAMABAD &middot; REMOTE &amp; RELOCATION
               </span>
 
@@ -184,7 +188,7 @@ export function FooterSection() {
                 >
                   LET&apos;S BUILD
                   <br />
-                  <span className="text-[#7DD3FC]">TOGETHER.</span>
+                  <span className="text-[#38BDF8]">TOGETHER.</span>
                 </h2>
 
                 <p className="text-[15.5px] sm:text-[17px] leading-[1.6] text-[#DCF2F9] max-w-[430px]">
@@ -199,7 +203,7 @@ export function FooterSection() {
                   download="Ahsan-Khizar-CV.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full border border-[#FBBF24] bg-[#FBBF24] text-[#091319] font-mono text-[10px] font-bold tracking-[0.18em] uppercase hover:bg-[#FDE68A] hover:border-[#FDE68A] transition-colors duration-200 shadow-[0_10px_28px_rgba(251,191,36,0.26)]"
+                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full border border-[#38BDF8] bg-[#38BDF8] text-[#041E2B] font-mono text-[10px] font-bold tracking-[0.18em] uppercase hover:bg-[#7DD3FC] hover:border-[#7DD3FC] transition-colors duration-200 shadow-[0_10px_28px_rgba(56,189,248,0.34)]"
                 >
                   <span>DOWNLOAD CV</span>
                   <span aria-hidden="true">&darr;</span>
@@ -208,7 +212,7 @@ export function FooterSection() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2.5 px-5 py-3 rounded-full border border-[#FCFCFC]/35 bg-[#042330]/55 backdrop-blur-md text-[#FCFCFC] font-mono text-[10px] font-bold tracking-[0.13em] uppercase cursor-pointer hover:bg-[#FCFCFC] hover:text-[#054960] hover:border-[#FCFCFC] transition-colors duration-200"
+                  className="inline-flex items-center gap-2.5 px-5 py-3 rounded-full border border-[#7DD3FC]/55 bg-[#042330]/55 backdrop-blur-md text-[#FCFCFC] font-mono text-[10px] font-bold tracking-[0.13em] uppercase cursor-pointer hover:bg-[#FCFCFC] hover:text-[#054960] hover:border-[#FCFCFC] transition-colors duration-200"
                 >
                   <span>{copiedEmail ? "COPIED TO CLIPBOARD" : EMAIL_ADDRESS}</span>
                 </button>
@@ -223,7 +227,7 @@ export function FooterSection() {
                 className="p-6 sm:p-8 rounded-3xl bg-[#FCFCFC] text-[#1A1D21] shadow-[0_32px_84px_rgba(4,20,30,0.46)] flex flex-col gap-5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="inline-flex items-center p-1 rounded-full bg-[#EDF2F5]">
+                  <div className="inline-flex items-center p-1 rounded-full bg-[#E8F4F8]">
                     <button
                       type="button"
                       onClick={() => {
@@ -254,7 +258,7 @@ export function FooterSection() {
                     </button>
                   </div>
 
-                  <span className="font-mono text-[9px] font-semibold tracking-[0.16em] uppercase text-[#054960]/75">
+                  <span className="font-mono text-[9px] font-semibold tracking-[0.16em] uppercase text-[#0284C7]">
                     REPLIES &lt; 24H
                   </span>
                 </div>
@@ -271,7 +275,7 @@ export function FooterSection() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
-                      className="w-full px-4 py-2.5 rounded-xl text-[13.5px] border border-[#3E4044]/18 bg-[#F4F7F9] text-[#1A1D21] placeholder:text-[#7A838C] outline-none focus:border-[#054960] focus:bg-[#FCFCFC] transition-colors duration-150"
+                      className="w-full px-4 py-2.5 rounded-xl text-[13.5px] border border-[#054960]/18 bg-[#F2F8FB] text-[#1A1D21] placeholder:text-[#7A838C] outline-none focus:border-[#0284C7] focus:bg-[#FCFCFC] transition-colors duration-150"
                     />
                   </label>
 
@@ -285,7 +289,7 @@ export function FooterSection() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@company.com"
-                      className="w-full px-4 py-2.5 rounded-xl text-[13.5px] border border-[#3E4044]/18 bg-[#F4F7F9] text-[#1A1D21] placeholder:text-[#7A838C] outline-none focus:border-[#054960] focus:bg-[#FCFCFC] transition-colors duration-150"
+                      className="w-full px-4 py-2.5 rounded-xl text-[13.5px] border border-[#054960]/18 bg-[#F2F8FB] text-[#1A1D21] placeholder:text-[#7A838C] outline-none focus:border-[#0284C7] focus:bg-[#FCFCFC] transition-colors duration-150"
                     />
                   </label>
                 </div>
@@ -304,14 +308,14 @@ export function FooterSection() {
                         ? "Role, team, location, or interview link..."
                         : "What you want built and your timeline..."
                     }
-                    className="w-full px-4 py-2.5 rounded-xl text-[13.5px] border border-[#3E4044]/18 bg-[#F4F7F9] text-[#1A1D21] placeholder:text-[#7A838C] outline-none resize-none focus:border-[#054960] focus:bg-[#FCFCFC] transition-colors duration-150"
+                    className="w-full px-4 py-2.5 rounded-xl text-[13.5px] border border-[#054960]/18 bg-[#F2F8FB] text-[#1A1D21] placeholder:text-[#7A838C] outline-none resize-none focus:border-[#0284C7] focus:bg-[#FCFCFC] transition-colors duration-150"
                   />
                 </label>
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-3 px-7 py-3 rounded-full bg-[#054960] text-[#FCFCFC] font-mono text-[10px] font-bold tracking-[0.18em] uppercase cursor-pointer hover:bg-[#1C1E22] transition-colors duration-200 shadow-[0_10px_24px_rgba(5,73,96,0.28)]"
+                    className="inline-flex items-center gap-3 px-7 py-3 rounded-full bg-[#0284C7] text-[#FCFCFC] font-mono text-[10px] font-bold tracking-[0.18em] uppercase cursor-pointer hover:bg-[#054960] transition-colors duration-200 shadow-[0_10px_24px_rgba(2,132,199,0.32)]"
                   >
                     <span>{submitted ? "EMAIL CLIENT OPENED" : "SEND MESSAGE"}</span>
                     <span aria-hidden="true">&rarr;</span>
@@ -319,8 +323,8 @@ export function FooterSection() {
 
                   <button
                     type="button"
-                    onClick={scrollToTop}
-                    className="font-mono text-[9.5px] font-semibold tracking-[0.16em] uppercase text-[#3E4044]/75 hover:text-[#054960] cursor-pointer transition-colors duration-150"
+                    onClick={() => scrollToTarget("top")}
+                    className="font-mono text-[9.5px] font-semibold tracking-[0.16em] uppercase text-[#3E4044]/75 hover:text-[#0284C7] cursor-pointer transition-colors duration-150"
                   >
                     BACK TO TOP &uarr;
                   </button>
@@ -332,161 +336,159 @@ export function FooterSection() {
       </div>
 
       {/* =================================================================== */}
-      {/* LOWER TWILIGHT HORIZON FOOTER (Atmospheric Dusk Skyline + Wordmark) */}
+      {/* EXACT SUKOYA-LAYOUT FOOTER IN WEBSITE PALETTE (FREEZING BLUE + ICE) */}
       {/* =================================================================== */}
-      <div className="relative w-full bg-[#090D12] overflow-hidden">
-        {/* Parallax Graded Twilight Horizon Canvas */}
-        <div
-          ref={horizonBgRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 will-change-transform"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/footer-horizon.jpg"
-            alt=""
-            className="w-full h-full object-cover object-center opacity-95"
-          />
-          {/* Seamless top dissolution from Freezing Blue CTA (#0A2A3A) into starry dusk sky */}
+      <div className="relative w-full bg-[#092838] px-3 sm:px-6 lg:px-8 pb-16 lg:pb-7 pt-2">
+        <div className="relative w-full max-w-[1400px] mx-auto rounded-[18px] sm:rounded-[24px] overflow-hidden border border-[#7DD3FC]/22 bg-[#080D12] shadow-[0_32px_90px_rgba(0,0,0,0.52)]">
+          {/* Parallax Freezing-Blue Twilight Horizon Backdrop */}
           <div
-            className="absolute inset-x-0 top-0 h-44 sm:h-52"
-            style={{
-              background:
-                "linear-gradient(180deg, #0A2A3A 0%, rgba(10, 42, 58, 0.82) 32%, rgba(10, 42, 58, 0.35) 66%, rgba(10, 42, 58, 0) 100%)",
-            }}
-          />
-          {/* Deep foreground valley veil keeping links + giant metallic wordmark razor-legible */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(9, 13, 18, 0.04) 0%, rgba(9, 13, 18, 0.16) 44%, rgba(9, 13, 18, 0.78) 68%, #090D12 92%)",
-            }}
-          />
-        </div>
-
-        <div className="relative z-10 w-full max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14 pt-10 sm:pt-12 pb-6 sm:pb-8 flex flex-col justify-between min-h-[540px] sm:min-h-[620px] lg:min-h-[680px]">
-          {/* Top Horizon Corners: Minimal Geometric AK Emblem + Editorial Motto */}
-          <div className="flex items-center justify-between gap-4">
-            <button
-              type="button"
-              onClick={scrollToTop}
-              aria-label="Back to top of Ahsan Khizar portfolio"
-              className="group inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#FDE68A]/75 text-[#FDE68A] hover:bg-[#FDE68A] hover:text-[#090D12] transition-colors duration-200 cursor-pointer"
-            >
-              <span className="font-mono text-[11px] font-extrabold tracking-[0.06em]">
-                AK
-              </span>
-            </button>
-
-            <p className="font-mono text-[11px] sm:text-[13px] font-bold tracking-[0.18em] uppercase text-right">
-              <span className="text-[#FDBA74]">SHIP FAST.</span>{" "}
-              <span className="text-[#FCFCFC]">BUILD TO LAST.</span>
-            </p>
-          </div>
-
-          {/* Mid-Lower Valley Directory: 3 Clean Hairline-Divided Columns */}
-          <div className="mt-28 sm:mt-40 lg:mt-48 grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-12">
-            {/* Column 1: SYSTEMS */}
-            <div className="flex flex-col gap-4">
-              <div className="pb-2.5 border-b border-[#FCFCFC]/35">
-                <span className="font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-[#FCFCFC]">
-                  SYSTEMS
-                </span>
-              </div>
-              <ul className="grid grid-cols-2 sm:grid-cols-1 gap-x-4 gap-y-2.5">
-                {SYSTEM_LINKS.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[14px] text-[#C8D5DE] hover:text-[#FCFCFC] transition-colors duration-150"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Column 2: SOCIALS */}
-            <div className="flex flex-col gap-4">
-              <div className="pb-2.5 border-b border-[#FCFCFC]/35">
-                <span className="font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-[#FCFCFC]">
-                  SOCIALS
-                </span>
-              </div>
-              <ul className="grid grid-cols-2 sm:grid-cols-1 gap-x-4 gap-y-2.5">
-                {SOCIAL_LINKS.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[14px] text-[#C8D5DE] hover:text-[#FCFCFC] transition-colors duration-150"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Column 3: RESOURCES + Pill Action Button */}
-            <div className="flex flex-col gap-4">
-              <div className="pb-2.5 border-b border-[#FCFCFC]/35">
-                <span className="font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-[#FCFCFC]">
-                  RESOURCES
-                </span>
-              </div>
-              <ul className="flex flex-col gap-2.5">
-                {RESOURCE_LINKS.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      download={link.download ? "Ahsan-Khizar-CV.pdf" : undefined}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[14px] text-[#C8D5DE] hover:text-[#FCFCFC] transition-colors duration-150"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="pt-3 flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={focusContactForm}
-                  className="inline-flex items-center justify-center px-5 py-2 rounded-full border border-[#FCFCFC]/55 bg-[#090D12]/45 backdrop-blur-sm text-[#FCFCFC] text-[12px] font-medium tracking-[0.02em] hover:bg-[#FCFCFC] hover:text-[#090D12] hover:border-[#FCFCFC] transition-colors duration-200 cursor-pointer"
-                >
-                  Send a message
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom Edge Monumental Vertical-Fade Wordmark */}
-          <div className="pt-10 sm:pt-12 pb-3 select-none overflow-hidden">
-            <p
-              ref={wordmarkRef}
-              className="uppercase leading-[0.84] tracking-[-0.02em] text-center whitespace-nowrap will-change-transform text-[clamp(2.1rem,10.5vw,7.9rem)] bg-clip-text text-transparent"
+            ref={horizonBgRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 will-change-transform"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/footer-horizon.jpg"
+              alt=""
+              className="w-full h-full object-cover object-center"
+            />
+            {/* Deep Foreground Valley Dissolution Matching Sukoya Exact Bottom Contrast */}
+            <div
+              className="absolute inset-0"
               style={{
-                fontFamily: "var(--font-display)",
-                backgroundImage:
-                  "linear-gradient(180deg, rgba(252, 252, 252, 0.08) 0%, rgba(252, 252, 252, 0.56) 46%, rgba(252, 252, 252, 0.96) 100%)",
+                background:
+                  "linear-gradient(180deg, rgba(6, 28, 40, 0.14) 0%, rgba(6, 28, 40, 0.04) 42%, rgba(8, 13, 18, 0.72) 66%, #080D12 90%)",
               }}
-            >
-              AHSAN KHIZAR
-            </p>
+            />
           </div>
 
-          {/* Crisp Single-Line Colophon */}
-          <div className="pt-3 pb-12 lg:pb-0 border-t border-[#FCFCFC]/14 flex flex-wrap items-center justify-between gap-2 font-mono text-[9px] tracking-[0.18em] uppercase text-[#8FA2AE]">
-            <span>&copy; 2026 AHSAN KHIZAR</span>
-            <span>{EMAIL_ADDRESS}</span>
+          <div className="relative z-10 w-full px-6 sm:px-10 lg:px-12 pt-7 sm:pt-9 pb-0 flex flex-col justify-between min-h-[540px] sm:min-h-[640px] lg:min-h-[720px]">
+            {/* Top Horizon Row: Minimal Circular Mark (Left) + Two-Tone Motto (Right) */}
+            <div className="flex items-center justify-between gap-4">
+              <button
+                type="button"
+                onClick={() => scrollToTarget("top")}
+                aria-label="Scroll to top"
+                className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border-[1.5px] border-[#FCFCFC]/85 text-[#FCFCFC] hover:bg-[#FCFCFC] hover:text-[#080D12] transition-colors duration-200 cursor-pointer"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 17L12 5l7 12" />
+                  <path d="M8.5 13h7" />
+                </svg>
+              </button>
+
+              <p className="text-[12px] sm:text-[15px] font-extrabold tracking-[0.06em] uppercase text-right">
+                <span className="text-[#7DD3FC]">SHIP FAST.</span>{" "}
+                <span className="text-[#FCFCFC]">BUILD TO LAST.</span>
+              </p>
+            </div>
+
+            {/* Asymmetric Exact Sukoya 6 / 3 / 3 Directory Grid Sitting Over Dark Foreground */}
+            <div className="mt-36 sm:mt-48 lg:mt-56 grid grid-cols-1 sm:grid-cols-12 gap-8 sm:gap-7">
+              {/* MENU (Wide Left Column - 6 of 12 cols just like Sukoya) */}
+              <div className="sm:col-span-6 flex flex-col gap-3.5">
+                <div className="pb-2.5 border-b border-[#FCFCFC]/45">
+                  <span className="text-[12.5px] sm:text-[13.5px] font-bold tracking-[0.04em] uppercase text-[#FCFCFC]">
+                    MENU
+                  </span>
+                </div>
+                <ul className="flex flex-col gap-2">
+                  {MENU_LINKS.map((item) => (
+                    <li key={item.label}>
+                      <button
+                        type="button"
+                        onClick={() => scrollToTarget(item.targetId)}
+                        className="text-[13.5px] sm:text-[14px] text-[#B8C7D2] hover:text-[#FCFCFC] transition-colors duration-150 cursor-pointer"
+                      >
+                        {item.label}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* SOCIALS (3 of 12 cols) */}
+              <div className="sm:col-span-3 flex flex-col gap-3.5">
+                <div className="pb-2.5 border-b border-[#FCFCFC]/45">
+                  <span className="text-[12.5px] sm:text-[13.5px] font-bold tracking-[0.04em] uppercase text-[#FCFCFC]">
+                    SOCIALS
+                  </span>
+                </div>
+                <ul className="grid grid-cols-2 sm:grid-cols-1 gap-x-4 gap-y-2">
+                  {SOCIAL_LINKS.map((link) => (
+                    <li key={link.label}>
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[13.5px] sm:text-[14px] text-[#B8C7D2] hover:text-[#FCFCFC] transition-colors duration-150"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* RESOURCES (3 of 12 cols + Exact Rounded Outline Pill Button Below) */}
+              <div className="sm:col-span-3 flex flex-col gap-3.5">
+                <div className="pb-2.5 border-b border-[#FCFCFC]/45">
+                  <span className="text-[12.5px] sm:text-[13.5px] font-bold tracking-[0.04em] uppercase text-[#FCFCFC]">
+                    RESOURCES
+                  </span>
+                </div>
+                <ul className="flex flex-col gap-2">
+                  {RESOURCE_LINKS.map((link) => (
+                    <li key={link.label}>
+                      <a
+                        href={link.href}
+                        download={link.download ? "Ahsan-Khizar-CV.pdf" : undefined}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[13.5px] sm:text-[14px] text-[#B8C7D2] hover:text-[#FCFCFC] transition-colors duration-150"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="pt-4">
+                  <button
+                    type="button"
+                    onClick={focusContactForm}
+                    className="inline-flex items-center justify-center px-5 py-2 rounded-full border border-[#FCFCFC]/65 bg-transparent text-[#FCFCFC] text-[12.5px] font-medium tracking-[0.01em] hover:bg-[#FCFCFC] hover:text-[#080D12] hover:border-[#FCFCFC] transition-colors duration-200 cursor-pointer"
+                  >
+                    Send a message
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Monumental Flush Bottom-Edge Wordmark (Exact Sukoya Bottom-Lit Silver Fade) */}
+            <div className="pt-8 sm:pt-10 pb-0 select-none overflow-hidden -mx-2 sm:-mx-4">
+              <p
+                ref={wordmarkRef}
+                className="uppercase leading-[0.80] tracking-[-0.025em] text-center whitespace-nowrap will-change-transform text-[clamp(2.25rem,11.1vw,9.25rem)] bg-clip-text text-transparent translate-y-[6%]"
+                style={{
+                  fontFamily: "var(--font-display)",
+                  backgroundImage:
+                    "linear-gradient(180deg, rgba(252, 252, 252, 0.03) 0%, rgba(252, 252, 252, 0.44) 48%, rgba(252, 252, 252, 0.96) 100%)",
+                }}
+              >
+                AHSAN KHIZAR
+              </p>
+            </div>
           </div>
         </div>
       </div>
