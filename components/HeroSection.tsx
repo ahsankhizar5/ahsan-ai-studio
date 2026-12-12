@@ -304,6 +304,28 @@ export function HeroSection() {
     runLoop();
   }, [runLoop]);
 
+  // Mobile-native non-blocking tap bloom: tapping open hero canvas reveals the liquid cloud for 2.6s without hijacking scroll
+  const handleTouchStart = useCallback(
+    (event: React.TouchEvent<HTMLElement>) => {
+      const section = heroRef.current;
+      if (!section || event.touches.length === 0) return;
+      const targetEl = event.target as HTMLElement | null;
+      if (targetEl?.closest("header, #live-systems, aside, a, button")) return;
+
+      const touch = event.touches[0];
+      const rect = section.getBoundingClientRect();
+      const x = touch.clientX - rect.left;
+      const y = touch.clientY - rect.top;
+      const now = performance.now();
+
+      pushStamp(x, y, now);
+      pushStamp(x + 26, y - 16, now + 35);
+      pushStamp(x - 24, y + 18, now + 70);
+      runLoop();
+    },
+    [pushStamp, runLoop]
+  );
+
   const baseImageSrc = isLight ? "/images/BG_IMAGE_2.jpg" : "/images/BG_IMAGE_1.jpg";
   const revealImageSrc = isLight ? "/images/BG_IMAGE_1.jpg" : "/images/BG_IMAGE_2.jpg";
 
@@ -312,6 +334,7 @@ export function HeroSection() {
       ref={heroRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
+      onTouchStart={handleTouchStart}
       className={`relative isolate min-h-[calc(100svh-1.25rem)] sm:min-h-[calc(100svh-1.75rem)] lg:min-h-[calc(100svh-2rem)] w-full rounded-[22px] sm:rounded-[30px] overflow-hidden flex flex-col justify-between transition-colors duration-300 ring-1 ${
         isLight
           ? "bg-[#FCFCFC] text-[#3E4044] ring-[#3E4044]/15"

@@ -69,6 +69,7 @@ const HONOR_BANDS: HonorBand[] = [
 export function RecognitionSection() {
   const [theme, setTheme] = useState<ThemeMode>("dark");
   const [activeRow, setActiveRow] = useState<string | null>(null);
+  const [scrollActiveRow, setScrollActiveRow] = useState<string | null>(null);
   const [cursorTilt, setCursorTilt] = useState<{ id: string; x: number; y: number } | null>(null);
   const [headingRevealed, setHeadingRevealed] = useState(false);
   const [revealedRows, setRevealedRows] = useState<Record<string, boolean>>({});
@@ -146,11 +147,33 @@ export function RecognitionSection() {
         const p = Math.max(-0.2, Math.min(1.2, (vh - rect.top) / (rect.height + vh)));
         const delta = (p - 0.5) * 46;
 
+        const isCompact = window.innerWidth < 1024;
+        let closestId: string | null = null;
+        let closestDist = vh * 0.28;
+
         for (let i = 0; i < HONOR_BANDS.length; i++) {
           const w = wordRefs.current[i];
-          if (!w) continue;
-          const x = delta * HONOR_BANDS[i].scrollSlideDir;
-          w.style.transform = `translate3d(${x.toFixed(1)}px, 0px, 0px)`;
+          if (w) {
+            const x = delta * HONOR_BANDS[i].scrollSlideDir;
+            w.style.transform = `translate3d(${x.toFixed(1)}px, 0px, 0px)`;
+          }
+          if (isCompact) {
+            const rowEl = rowRefs.current[i];
+            if (rowEl) {
+              const r = rowEl.getBoundingClientRect();
+              const centerDist = Math.abs(r.top + r.height * 0.5 - vh * 0.5);
+              if (centerDist < closestDist) {
+                closestDist = centerDist;
+                closestId = HONOR_BANDS[i].id;
+              }
+            }
+          }
+        }
+
+        if (isCompact) {
+          setScrollActiveRow((prev) => (prev === closestId ? prev : closestId));
+        } else {
+          setScrollActiveRow((prev) => (prev === null ? prev : null));
         }
       });
     };
@@ -206,8 +229,9 @@ export function RecognitionSection() {
         }`}
       >
         {HONOR_BANDS.map((band, idx) => {
-          const isActive = activeRow === band.id;
-          const isDimmed = activeRow !== null && !isActive;
+          const effectiveActive = activeRow ?? scrollActiveRow;
+          const isActive = effectiveActive === band.id;
+          const isDimmed = activeRow !== null && activeRow !== band.id;
           const isVisible = Boolean(revealedRows[band.id]);
           const tilt = cursorTilt && cursorTilt.id === band.id ? cursorTilt : { x: 0, y: 0 };
 
@@ -218,12 +242,22 @@ export function RecognitionSection() {
               ref={(el) => {
                 rowRefs.current[idx] = el;
               }}
-              onMouseEnter={() => setActiveRow(band.id)}
-              onMouseLeave={() => {
-                setActiveRow(null);
-                setCursorTilt(null);
+              onMouseEnter={() => {
+                if (typeof window !== "undefined" && window.innerWidth >= 1024) {
+                  setActiveRow(band.id);
+                }
               }}
-              onMouseMove={(e) => handleBandMove(band.id, e)}
+              onMouseLeave={() => {
+                if (typeof window !== "undefined" && window.innerWidth >= 1024) {
+                  setActiveRow(null);
+                  setCursorTilt(null);
+                }
+              }}
+              onMouseMove={(e) => {
+                if (typeof window !== "undefined" && window.innerWidth >= 1024) {
+                  handleBandMove(band.id, e);
+                }
+              }}
               onClick={() => setActiveRow((prev) => (prev === band.id ? null : band.id))}
               style={{ zIndex: isActive ? 30 : 10 }}
               className={`group relative w-full border-b cursor-pointer transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${

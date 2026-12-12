@@ -268,7 +268,7 @@ export function SiteNavbar() {
                       setHoveredIdx(item.index);
                     }}
                     onClick={() => handleNavigate(item.targetId)}
-                    className={`group w-full text-left flex items-baseline justify-between gap-6 py-3.5 sm:py-4 ${
+                    className={`group w-full text-left flex items-center justify-between gap-4 sm:gap-6 py-3 sm:py-4 ${
                       isLast ? "" : "border-b"
                     } cursor-pointer transition-all duration-200 ${
                       isLight
@@ -276,9 +276,9 @@ export function SiteNavbar() {
                         : "border-[#FCFCFC]/14 hover:border-[#8AD4EA]"
                     } ${isDimmed ? "opacity-30" : "opacity-100"}`}
                   >
-                    <div className="flex items-baseline gap-5 sm:gap-7">
+                    <div className="flex items-baseline gap-4 sm:gap-7 min-w-0">
                       <span
-                        className={`font-mono text-[10px] font-semibold tracking-[0.2em] transition-colors duration-200 ${
+                        className={`font-mono text-[10px] font-semibold tracking-[0.2em] shrink-0 transition-colors duration-200 ${
                           isHovered
                             ? isLight
                               ? "text-[#054960]"
@@ -291,7 +291,7 @@ export function SiteNavbar() {
                         {item.index}
                       </span>
                       <span
-                        className={`text-[24px] sm:text-[32px] lg:text-[38px] font-light tracking-[-0.025em] leading-[1.08] transition-all duration-200 group-hover:translate-x-3 group-hover:font-medium ${
+                        className={`text-[21px] sm:text-[32px] lg:text-[38px] font-light tracking-[-0.025em] leading-[1.08] transition-all duration-200 group-hover:translate-x-3 group-hover:font-medium ${
                           isLight ? "text-[#1A1D21]" : "text-[#FCFCFC]"
                         }`}
                       >
@@ -299,8 +299,22 @@ export function SiteNavbar() {
                       </span>
                     </div>
 
+                    {/* Mobile Inline Rounded Studio Sculpture Preview */}
+                    <div
+                      className={`md:hidden shrink-0 w-14 h-10 rounded-xl overflow-hidden border shadow-md ${
+                        isLight ? "border-[#054960]/22" : "border-[#FCFCFC]/25"
+                      }`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={item.previewImage}
+                        alt=""
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+
                     <span
-                      className={`hidden sm:inline-block font-mono text-[9.5px] tracking-[0.2em] uppercase transition-colors duration-200 ${
+                      className={`hidden md:inline-block font-mono text-[9.5px] tracking-[0.2em] uppercase transition-colors duration-200 ${
                         isHovered
                           ? isLight
                             ? "text-[#054960]"

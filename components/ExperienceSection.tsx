@@ -47,6 +47,7 @@ const EXPERIENCE_BANDS: ExperienceBand[] = [
 export function ExperienceSection() {
   const [theme, setTheme] = useState<ThemeMode>("dark");
   const [hoveredBand, setHoveredBand] = useState<string | null>(null);
+  const [scrollActiveBand, setScrollActiveBand] = useState<string | null>(null);
   const [headingRevealed, setHeadingRevealed] = useState(false);
   const [revealedBands, setRevealedBands] = useState<Record<string, boolean>>({});
   const isLight = theme === "light";
@@ -129,6 +130,10 @@ export function ExperienceSection() {
           archImgRef.current.style.transform = `translate3d(0px, ${shift.toFixed(1)}px, 0px) scale(${scale.toFixed(4)})`;
         }
 
+        let closestNum: string | null = null;
+        let closestDist = vh * 0.34;
+        const isCompact = window.innerWidth < 1024;
+
         for (let i = 0; i < EXPERIENCE_BANDS.length; i++) {
           const numEl = numeralRefs.current[i];
           const rowEl = bandRefs.current[i];
@@ -137,6 +142,20 @@ export function ExperienceSection() {
           const rowP = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.42)));
           const riseY = (1 - rowP) * 22;
           numEl.style.transform = `translate3d(0px, ${riseY.toFixed(1)}px, 0px)`;
+
+          if (isCompact) {
+            const centerDist = Math.abs(r.top + r.height * 0.5 - vh * 0.5);
+            if (centerDist < closestDist) {
+              closestDist = centerDist;
+              closestNum = EXPERIENCE_BANDS[i].num;
+            }
+          }
+        }
+
+        if (isCompact) {
+          setScrollActiveBand((prev) => (prev === closestNum ? prev : closestNum));
+        } else {
+          setScrollActiveBand((prev) => (prev === null ? prev : null));
         }
       });
     };
@@ -235,8 +254,9 @@ export function ExperienceSection() {
           }`}
         >
           {EXPERIENCE_BANDS.map((band, idx) => {
+            const activeNum = hoveredBand ?? scrollActiveBand;
             const isDimmed = hoveredBand !== null && hoveredBand !== band.num;
-            const isActive = hoveredBand === band.num;
+            const isActive = activeNum === band.num;
             const isVisible = Boolean(revealedBands[band.num]);
 
             return (
@@ -246,11 +266,23 @@ export function ExperienceSection() {
                 ref={(el) => {
                   bandRefs.current[idx] = el;
                 }}
-                onMouseEnter={() => setHoveredBand(band.num)}
-                onMouseLeave={() => setHoveredBand(null)}
+                onMouseEnter={() => {
+                  if (typeof window !== "undefined" && window.innerWidth >= 1024) {
+                    setHoveredBand(band.num);
+                  }
+                }}
+                onMouseLeave={() => {
+                  if (typeof window !== "undefined" && window.innerWidth >= 1024) {
+                    setHoveredBand(null);
+                  }
+                }}
                 className={`group relative transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   isLight
-                    ? "hover:bg-[#054960]/20"
+                    ? isActive
+                      ? "bg-[#054960]/20"
+                      : "hover:bg-[#054960]/20"
+                    : isActive
+                    ? "bg-[#054960]/[0.055]"
                     : "hover:bg-[#054960]/[0.045]"
                 } ${
                   isVisible ? "translate-y-0 scale-100" : "translate-y-12 scale-[0.97]"
