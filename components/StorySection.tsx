@@ -20,7 +20,7 @@ interface ProofAnchor {
 const PROOF_ANCHORS: ProofAnchor[] = [
   {
     id: "eer",
-    positionClass: "top-[16%] left-[4%] sm:top-[19%] sm:left-[5.5%] lg:left-[6.5%] max-w-[43vw] sm:max-w-none",
+    positionClass: "top-[10%] left-[4%] sm:top-[13%] sm:left-[5.5%] lg:left-[6.5%] max-w-[43vw] sm:max-w-none",
     baseRotate: -1.6,
     cursorFactor: 18,
     exitStart: 0.04,
@@ -31,7 +31,7 @@ const PROOF_ANCHORS: ProofAnchor[] = [
   },
   {
     id: "tests",
-    positionClass: "top-[16%] right-[4%] sm:top-[19%] sm:right-[5.5%] lg:right-[6.5%] max-w-[43vw] sm:max-w-none",
+    positionClass: "top-[10%] right-[4%] sm:top-[13%] sm:right-[5.5%] lg:right-[6.5%] max-w-[43vw] sm:max-w-none",
     baseRotate: 1.6,
     cursorFactor: 18,
     exitStart: 0.06,
@@ -80,7 +80,7 @@ export function StorySection() {
   const [theme, setTheme] = useState<ThemeMode>("dark");
   const isLight = theme === "light";
 
-  const sectionRef = useRef<HTMLElement | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
   const clipLayerRef = useRef<HTMLDivElement | null>(null);
   const imageRef = useRef<HTMLImageElement | null>(null);
   const frameBorderRef = useRef<HTMLDivElement | null>(null);
@@ -88,7 +88,6 @@ export function StorySection() {
   const actTwoScrimRef = useRef<HTMLDivElement | null>(null);
   const actTwoCopyRef = useRef<HTMLDivElement | null>(null);
   const exitVeilRef = useRef<HTMLDivElement | null>(null);
-  const headingRef = useRef<HTMLDivElement | null>(null);
   const hintRef = useRef<HTMLDivElement | null>(null);
   const pieceRefs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -131,7 +130,7 @@ export function StorySection() {
     };
 
     const computeScrollTarget = () => {
-      const el = sectionRef.current;
+      const el = trackRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
@@ -181,12 +180,6 @@ export function StorySection() {
 
       if (hintRef.current) {
         hintRef.current.style.opacity = `${clamp01(1 - p * 5).toFixed(3)}`;
-      }
-
-      if (headingRef.current) {
-        const hExit = easeOutCubic(clamp01((p - 0.04) / 0.34));
-        headingRef.current.style.opacity = `${clamp01(1 - hExit * 1.15).toFixed(3)}`;
-        headingRef.current.style.transform = `translate3d(-50%, ${(-hExit * 38).toFixed(1)}px, 0px)`;
       }
 
       // Act 2: Full-screen monumental manifesto payoff (crisp entrance p = 0.46..0.62, solid hold through 0.90, clean exit 0.90..1.0)
@@ -309,13 +302,40 @@ export function StorySection() {
 
   return (
     <section
-      ref={sectionRef}
       id="workflow"
       aria-label="Production engineering workflow"
-      className={`relative w-full h-[290vh] transition-colors duration-300 ${
+      className={`relative w-full transition-colors duration-300 ${
         isLight ? "bg-[#FCFCFC] text-[#3E4044]" : "bg-[#16191D] text-[#FCFCFC]"
       }`}
     >
+      {/* Natural Editorial Header Matching Selected Systems, Experience, and Recognition */}
+      <div className="w-full max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14 pt-12 sm:pt-16 pb-4 sm:pb-6">
+        <div
+          className={`flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 pb-6 border-b ${
+            isLight ? "border-[#3E4044]/16" : "border-[#FCFCFC]/12"
+          }`}
+        >
+          <h2
+            className={`uppercase leading-[0.9] tracking-[0.02em] text-[clamp(1.9rem,4.6vw,3.5rem)] ${
+              isLight ? "text-[#1A1D21]" : "text-[#FCFCFC]"
+            }`}
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            ENGINEERING WORKFLOW
+          </h2>
+          <p
+            className={`text-[13.5px] sm:text-[14.5px] leading-[1.6] max-w-[440px] ${
+              isLight ? "text-[#3E4044]" : "text-[#A7ADB7]"
+            }`}
+          >
+            How every backend moves from failure-mode specs and human review gates
+            into tested production releases.
+          </p>
+        </div>
+      </div>
+
+      {/* Dedicated Scroll-Driven Two-Act Track */}
+      <div ref={trackRef} className="relative w-full h-[270vh]">
       {/* Sticky full-viewport stage: Act 1 9:16 portal -> Act 2 full-screen manifesto climax */}
       <div
         onMouseMove={handleMouseMove}
@@ -403,22 +423,8 @@ export function StorySection() {
         />
 
         {/* ================================================================= */}
-        {/* ACT 1: SECTION HEADING + FOUR CLEAN WORKFLOW STAGES AROUND PORTAL */}
+        {/* ACT 1: FOUR CLEAN WORKFLOW STAGES AROUND THE FREEZING BLUE PORTAL */}
         {/* ================================================================= */}
-        <div
-          ref={headingRef}
-          className="pointer-events-none select-none absolute top-4 sm:top-6 left-1/2 z-30 text-center w-full px-6 will-change-transform"
-          style={{ transform: "translate3d(-50%, 0px, 0px)" }}
-        >
-          <h2
-            className={`uppercase leading-[0.9] tracking-[0.02em] text-[clamp(1.45rem,3.4vw,2.65rem)] ${
-              isLight ? "text-[#1A1D21]" : "text-[#FCFCFC]"
-            }`}
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            ENGINEERING WORKFLOW
-          </h2>
-        </div>
 
         {/* 1. Top-Left: Stage 01 — Scope & Contracts */}
         <div
@@ -560,6 +566,7 @@ export function StorySection() {
             }`}
           />
         </div>
+      </div>
       </div>
     </section>
   );

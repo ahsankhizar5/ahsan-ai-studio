@@ -621,7 +621,7 @@ export function HeroSection() {
           </svg>
         </a>
         <a
-          href="https://www.linkedin.com/in/ahsankhizar5/"
+          href="https://www.linkedin.com/in/ahsankhizar/"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn"
@@ -636,10 +636,25 @@ export function HeroSection() {
           </svg>
         </a>
         <a
-          href="https://verivox-ai.vercel.app"
+          href="https://x.com/ahsanbuildsai"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="VeriVox Live"
+          aria-label="X / Twitter"
+          className={`transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-offset-4 ${
+            isLight
+              ? "text-[#0A0A0C]/75 hover:text-[#0A0A0C] focus-visible:outline-[#0A0A0C]"
+              : "text-[#F5F0E8]/80 hover:text-[#F5F0E8] focus-visible:outline-[#F5F0E8]"
+          }`}
+        >
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg>
+        </a>
+        <a
+          href="https://www.instagram.com/ahsanbuilds.ai/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
           className={`transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-offset-4 ${
             isLight
               ? "text-[#0A0A0C]/75 hover:text-[#0A0A0C] focus-visible:outline-[#0A0A0C]"
@@ -647,9 +662,9 @@ export function HeroSection() {
           }`}
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" />
-            <path d="M2 12h20" />
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
           </svg>
         </a>
       </aside>

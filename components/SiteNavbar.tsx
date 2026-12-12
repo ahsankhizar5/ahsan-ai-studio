@@ -24,9 +24,11 @@ const NAV_ITEMS: NavItem[] = [
 
 const QUICK_LINKS = [
   { label: "GitHub", href: "https://github.com/ahsankhizar5" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/ahsankhizar5/" },
-  { label: "Hugging Face", href: "https://huggingface.co/ahsankhizar" },
-  { label: "Kaggle", href: "https://www.kaggle.com/ahsankhizar1" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/ahsankhizar/" },
+  { label: "X", href: "https://x.com/ahsanbuildsai" },
+  { label: "Instagram", href: "https://www.instagram.com/ahsanbuilds.ai/" },
+  { label: "TikTok", href: "https://www.tiktok.com/@ahsanbuildsai" },
+  { label: "Facebook", href: "https://www.facebook.com/ahsanbuildsai" },
 ] as const;
 
 export function SiteNavbar() {
