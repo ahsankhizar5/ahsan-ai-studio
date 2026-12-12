@@ -703,39 +703,6 @@ export function HeroSection() {
             >
               Production Python and AI systems with human review gates.
             </p>
-
-            {/* Direct Recruiter CV Download Button */}
-            <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-3">
-              <a
-                href="/Ahsan-Khizar-CV.pdf"
-                download="Ahsan-Khizar-CV.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border font-mono text-[9.5px] sm:text-[10px] font-bold tracking-[0.18em] uppercase transition-all duration-200 focus-visible:outline-1 focus-visible:outline-offset-4 ${
-                  isLight
-                    ? "border-[#054960] bg-[#054960] text-[#FCFCFC] hover:bg-[#1C1E22] hover:border-[#1C1E22] focus-visible:outline-[#054960]"
-                    : "border-[#FCFCFC]/35 bg-[#FCFCFC]/12 backdrop-blur-md text-[#FCFCFC] hover:bg-[#FCFCFC] hover:text-[#054960] hover:border-[#FCFCFC] focus-visible:outline-[#FCFCFC]"
-                }`}
-              >
-                <svg
-                  width="13"
-                  height="13"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  className="transition-transform duration-200 group-hover:translate-y-0.5"
-                >
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" x2="12" y1="15" y2="3" />
-                </svg>
-                <span>DOWNLOAD CV</span>
-              </a>
-            </div>
           </div>
         </div>
       </div>
@@ -846,6 +813,73 @@ export function HeroSection() {
                 );
               })}
             </div>
+          </div>
+
+          {/* Right-Side Circular Editorial Resume Stamp (Distinct Warm Amber-Gold Accent) */}
+          <div className="lg:col-span-4 lg:col-start-9 flex items-end justify-end pt-2 lg:pt-0 lg:pb-1 lg:pr-6">
+            <a
+              href="/Ahsan-Khizar-CV.pdf"
+              download="Ahsan-Khizar-CV.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Download Ahsan Khizar CV PDF"
+              className={`group relative inline-flex items-center justify-center w-[86px] h-[86px] sm:w-[98px] sm:h-[98px] lg:w-[108px] lg:h-[108px] rounded-full transition-all duration-300 ease-out hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 ${
+                isLight
+                  ? "bg-[#F59E0B] text-[#0B1720] shadow-[0_14px_34px_rgba(245,158,11,0.38)] hover:bg-[#D97706] hover:text-[#FCFCFC] focus-visible:outline-[#054960]"
+                  : "bg-[#FBBF24] text-[#091319] shadow-[0_14px_40px_rgba(251,191,36,0.34)] hover:bg-[#FDE68A] focus-visible:outline-[#FDE68A]"
+              }`}
+            >
+              {/* Rotating Circular Editorial Ring Text */}
+              <svg
+                viewBox="0 0 100 100"
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full p-1 animate-[spin_18s_linear_infinite]"
+              >
+                <defs>
+                  <path
+                    id="hero-cv-circle-path"
+                    d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
+                  />
+                </defs>
+                <text
+                  fill="currentColor"
+                  fontSize="8.4"
+                  fontWeight="800"
+                  letterSpacing="2.8"
+                  className="font-mono uppercase"
+                >
+                  <textPath href="#hero-cv-circle-path" startOffset="0%">
+                    DOWNLOAD CV &bull; RESUME PDF &bull; 2026 &bull;
+                  </textPath>
+                </text>
+              </svg>
+
+              {/* Center Core Badge with Crisp Download Arrow */}
+              <span
+                className={`relative z-10 flex flex-col items-center justify-center w-[42px] h-[42px] sm:w-[46px] sm:h-[46px] rounded-full border transition-colors duration-200 ${
+                  isLight
+                    ? "border-[#0B1720]/20 bg-[#0B1720]/10 group-hover:border-[#FCFCFC]/35 group-hover:bg-[#0B1720]/20"
+                    : "border-[#091319]/18 bg-[#091319]/10 group-hover:bg-[#091319]/16"
+                }`}
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-y-0.5"
+                >
+                  <path d="M12 4v11" />
+                  <polyline points="7 11 12 16 17 11" />
+                  <path d="M5 20h14" />
+                </svg>
+              </span>
+            </a>
           </div>
         </div>
       </footer>
