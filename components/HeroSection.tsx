@@ -54,8 +54,13 @@ const LIVE_SYSTEMS = [
 export function HeroSection() {
   const [theme, setTheme] = useState<ThemeMode>("dark");
   const [brushMode, setBrushMode] = useState<BrushMode>("scratch");
+  const [mounted, setMounted] = useState(false);
 
   const isLight = theme === "light";
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const openGlobalNav = useCallback(() => {
     window.dispatchEvent(new CustomEvent("toggle-site-nav"));
@@ -533,6 +538,7 @@ export function HeroSection() {
       {/* =================================================================== */}
       {/* WORLD B: PERSISTENT SCRATCH / ERASE REVEAL LAYER (RESETS AFTER 4.5S) */}
       {/* =================================================================== */}
+      {mounted && (
       <div
         ref={revealLayerRef}
         aria-hidden="true"
@@ -585,6 +591,7 @@ export function HeroSection() {
           </div>
         </div>
       </div>
+      )}
 
       {/* Dual-Mode Scratch & Erase Ring Cursor */}
       <div

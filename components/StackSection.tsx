@@ -29,7 +29,12 @@ const MARQUEE_ROW_TWO = [
 export function StackSection() {
   const [theme, setTheme] = useState<ThemeMode>("dark");
   const [revealed, setRevealed] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const isLight = theme === "light";
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const rowOneShiftRef = useRef<HTMLDivElement | null>(null);
@@ -136,7 +141,10 @@ export function StackSection() {
           {/* Row 1: Forward Solid Ghost White / Cool Gray Track + Freezing Blue Slashes */}
           <div ref={rowOneShiftRef} className="will-change-transform">
             <div className="stack-marquee-track-forward items-center gap-8 sm:gap-12">
-              {[...MARQUEE_ROW_ONE, ...MARQUEE_ROW_ONE, ...MARQUEE_ROW_ONE].map(
+              {(mounted
+                ? [...MARQUEE_ROW_ONE, ...MARQUEE_ROW_ONE]
+                : [...MARQUEE_ROW_ONE]
+              ).map(
                 (tech, idx) => (
                   <div
                     key={`gl1-${tech.name}-${idx}`}
@@ -175,7 +183,10 @@ export function StackSection() {
           {/* Row 2: Reverse Crisp Outlined Track + Freezing Blue Dots */}
           <div ref={rowTwoShiftRef} className="will-change-transform">
             <div className="stack-marquee-track-reverse items-center gap-8 sm:gap-12">
-              {[...MARQUEE_ROW_TWO, ...MARQUEE_ROW_TWO, ...MARQUEE_ROW_TWO].map(
+              {(mounted
+                ? [...MARQUEE_ROW_TWO, ...MARQUEE_ROW_TWO]
+                : [...MARQUEE_ROW_TWO]
+              ).map(
                 (tech, idx) => (
                   <div
                     key={`gl2-${tech.name}-${idx}`}
