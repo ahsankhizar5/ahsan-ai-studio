@@ -4,34 +4,36 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ahsankhizar.me"),
-  title: "Ahsan Khizar · Applied AI & Python Backend Engineer",
+  title: "Ahsan Khizar | Applied AI & Python Backend Engineer",
   description:
     "AI backends that don't break. Production Python and AI systems with human review gates, including VeriVox (0.497% EER) and DocuSync (24/24 tests).",
+  authors: [{ name: "Ahsan Khizar", url: "https://ahsankhizar.me" }],
   alternates: {
-    canonical: "https://ahsankhizar.me",
+    canonical: "https://ahsankhizar.me/",
   },
   openGraph: {
     type: "website",
-    url: "https://ahsankhizar.me",
+    url: "https://ahsankhizar.me/",
     siteName: "Ahsan Khizar",
-    title: "Ahsan Khizar · Applied AI & Python Backend Engineer",
+    title: "Ahsan Khizar | Applied AI & Python Backend Engineer",
     description:
       "Production Python and AI systems with human review gates, including VeriVox (0.497% EER) and DocuSync (24/24 tests).",
     images: [
       {
-        url: "/og.jpg",
+        url: "https://ahsankhizar.me/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Ahsan Khizar · Applied AI & Python Backend Engineer",
+        type: "image/jpeg",
+        alt: "Ahsan Khizar | Applied AI & Python Backend Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ahsan Khizar · Applied AI & Python Backend Engineer",
+    title: "Ahsan Khizar | Applied AI & Python Backend Engineer",
     description:
       "AI backends that don't break. Production Python and AI systems with human review gates.",
-    images: ["/og.jpg"],
+    images: ["https://ahsankhizar.me/og.jpg"],
   },
 };
 
